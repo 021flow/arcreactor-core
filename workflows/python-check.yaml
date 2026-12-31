@@ -1,0 +1,49 @@
+# Python 프로젝트 검사: 설치(캐시) → lint → 테스트(JUnit 자동 수집).
+inputs:
+  python:
+    description: python 이미지 버전
+    default: "3.12"
+  requirements:
+    description: 의존성 파일
+    default: requirements.txt
+  lint:
+    description: lint 명령(비우면 건너뛴다)
+    default: ""
+  test:
+    description: 테스트 명령
+    default: python -m pytest --junitxml=junit.xml
+
+workflow:
+  labels:
+    pool: linux
+  when:
+    - event: pull_request
+    - event: push
+      branch: ${CI_REPO_DEFAULT_BRANCH}
+    - event: manual
+  steps:
+    - name: install
+      image: python:{{ inputs.python }}-bookworm
+      commands:
+        - python -m venv .venv
+        - >-
+          arc cache run --key "pip-{{ inputs.python }}-$(arc hash {{ inputs.requirements }})" --restore-key "pip-{{ inputs.python }}-"
+          --path /root/.cache/pip -- .venv/bin/pip install --disable-pip-version-check -r {{ inputs.requirements }}
+    - name: lint
+      image: python:{{ inputs.python }}-bookworm
+      environment:
+        LINT: "{{ inputs.lint }}"
+      commands:
+        - . .venv/bin/activate
+        - '[ -z "$LINT" ] || sh -c "$LINT"'
+    - name: test
+      image: python:{{ inputs.python }}-bookworm
+      commands:
+        - . .venv/bin/activate
+        - "{{ inputs.test }}"
+    - name: report
+      image: python:{{ inputs.python }}-bookworm
+      when:
+        - status: [success, failure]
+      commands:
+        - '[ ! -f junit.xml ] || arc test junit.xml'

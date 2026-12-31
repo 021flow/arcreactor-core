@@ -1,0 +1,922 @@
+{
+  "cancel": "Cancel",
+  "login_to_woodpecker_with": "Sign in to continue",
+  "login": "Sign in",
+  "repos": "Repos",
+  "logout": "Sign out",
+  "search": "Search…",
+  "username": "Username",
+  "password": "Password",
+  "back": "Back",
+  "unknown_error": "An unknown error occurred",
+  "documentation_for": "Documentation for \"{topic}\"",
+  "empty_list": "No {entity} found!",
+  "not_found": {
+    "not_found": "Whoa 404, either we broke something or you had a typing mishap :-/",
+    "back_home": "Back to home"
+  },
+  "errors": {
+    "not_found": "Server could not find requested object"
+  },
+  "time": {
+    "just_now": "just now"
+  },
+  "repo": {
+    "manual_pipeline": {
+      "variables": {
+        "delete": "Delete variable",
+        "title": "Additional pipeline variables",
+        "desc": "Specify additional variables to be used in your pipeline. Variables with the same name are overwritten.",
+        "name": "Variable name",
+        "value": "Variable value"
+      }
+    },
+    "deploy_pipeline": {
+      "title": "Trigger a deployment for current pipeline #{pipelineId}",
+      "enter_target": "Target environment for deployment",
+      "enter_task": "Deployment task",
+      "trigger": "Deploy",
+      "variables": {
+        "delete": "Delete variable",
+        "title": "Additional pipeline variables",
+        "desc": "Specify additional variables to be used in your pipeline. Variables with the same name are overwritten.",
+        "name": "Variable name",
+        "value": "Variable value"
+      }
+    },
+    "branches": "Branches",
+    "pull_requests": "Pull requests",
+    "add": "Add repository",
+    "not_allowed": "You are not allowed to access this repository",
+    "perm_sync_failed": "Your permissions for this repository could not be synced with the forge. Your access is temporarily degraded to read-only.",
+    "enable": {
+      "enable": "Enable",
+      "enabled": "Already enabled",
+      "disabled": "Disabled",
+      "success": "Repository enabled",
+      "new_forge_repo": "new repo on forge",
+      "stale_wp_repo": "outdated Woodpecker repo",
+      "conflict": "Conflict",
+      "conflict_desc": "This repository was recreated on the forge with a new ID, but an outdated entry with the same name still exists in Woodpecker. Delete the outdated to enable the new one or Repair the old.",
+      "forge_repo_missing": "Forge repo is missing!"
+    },
+    "open_in_forge": "Open repository in forge",
+    "visibility": {
+      "visibility": "Project visibility",
+      "public": {
+        "public": "Public",
+        "desc": "Anyone can see your project without being logged in."
+      },
+      "private": {
+        "private": "Private",
+        "desc": "Only you and other owners of the repository can see this project."
+      },
+      "internal": {
+        "internal": "Internal",
+        "desc": "Only authenticated users of the Woodpecker instance can see this project."
+      },
+      "sync": {
+        "sync": "Sync visibility with forge",
+        "desc": "The visibility follows the repository on the forge."
+      }
+    },
+    "settings": {
+      "not_allowed": "You are not allowed to access the settings of this repository",
+      "general": {
+        "general": "Project",
+        "project": "Project settings",
+        "save": "Save settings",
+        "success": "Project settings updated",
+        "pipeline_path": {
+          "path": "Pipeline path",
+          "by_default": "By default: {paths}",
+          "desc": "Path to your pipeline config (for example {0}). Folders should end with a {1}.",
+          "desc_path_example": "my/path/"
+        },
+        "allow_pr": {
+          "allow": "Allow Pull Requests",
+          "desc": "Allow the execution of pipelines on pull requests."
+        },
+        "allow_deploy": {
+          "allow": "Allow Deployments",
+          "desc": "Allow deployments for successful pipelines. All users with push permissions can trigger these, so use with caution."
+        },
+        "netrc_only_trusted": {
+          "netrc_only_trusted": "Custom trusted clone plugins",
+          "desc": "Plugins that get access to netrc credentials that can be used to clone repositories from the forge or push them into the forge.",
+          "placeholder": "Plugin image"
+        },
+        "trusted": {
+          "trusted": "Trusted",
+          "network": {
+            "network": "Network",
+            "desc": "Pipeline containers get access to network privileges like changing DNS."
+          },
+          "volumes": {
+            "volumes": "Volumes",
+            "desc": "Pipeline containers are allowed to mount volumes."
+          },
+          "security": {
+            "security": "Security",
+            "desc": "Pipeline containers get access to security privileges."
+          }
+        },
+        "timeout": {
+          "timeout": "Timeout",
+          "minutes": "minutes"
+        },
+        "cancel_prev": {
+          "cancel": "Cancel previous pipelines",
+          "desc": "Selected event triggers cancel pending and running pipelines of the same event before starting the next one."
+        }
+      },
+      "crons": {
+        "crons": "Crons",
+        "desc": "Cron jobs can be used to trigger pipelines on a regular basis.",
+        "show": "Show crons",
+        "add": "Add cron",
+        "none": "There are no crons yet.",
+        "save": "Save cron",
+        "created": "Cron created",
+        "saved": "Cron saved",
+        "deleted": "Cron deleted",
+        "next_exec_local": "Next execution: {local}",
+        "next_exec_both": "Next execution: {local} ({zoned} {timezone})",
+        "not_executed_yet": "Not executed yet",
+        "run": "Run now",
+        "branch": {
+          "title": "Branch",
+          "placeholder": "Branch (uses default branch if empty)"
+        },
+        "name": {
+          "name": "Name",
+          "placeholder": "Name of the cron job"
+        },
+        "schedule": {
+          "title": "Schedule",
+          "placeholder": "Schedule"
+        },
+        "timezone": "Timezone",
+        "your_timezone": "In your browser's timezone.",
+        "edit": "Edit cron",
+        "delete": "Delete cron",
+        "enabled": "Enabled"
+      },
+      "badge": {
+        "badge": "Badge",
+        "type": "Syntax",
+        "type_url": "URL",
+        "type_markdown": "Markdown",
+        "type_html": "HTML",
+        "branch": "Branch",
+        "events": "Events",
+        "workflow": "Workflow",
+        "step": "Step"
+      },
+      "actions": {
+        "actions": "Actions",
+        "repair": {
+          "repair": "Repair repository",
+          "success": "Repository repaired"
+        },
+        "disable": {
+          "disable": "Disable repository",
+          "success": "Repository disabled"
+        },
+        "enable": {
+          "enable": "Enable repository",
+          "success": "Repository enabled"
+        },
+        "delete": {
+          "delete": "Delete repository",
+          "confirm": "All data will be lost after this action!\n\nDo you really want to proceed?",
+          "success": "Repository deleted"
+        }
+      }
+    },
+    "pipeline": {
+      "config": "Config",
+      "files": "Changed files",
+      "pipeline": "Pipeline #{pipelineId}",
+      "event": {
+        "push": "Push",
+        "tag": "Tag",
+        "pr": "Pull Request",
+        "pr_closed": "Pull Request merged/closed",
+        "pr_metadata": "Pull Request metadata changed",
+        "deploy": "Deploy",
+        "cron": "Cron",
+        "manual": "Manual",
+        "release": "Release"
+      },
+      "errors": "Errors",
+      "warnings": "Warnings",
+      "show_errors": "Show errors",
+      "parse_errors": "Parse errors",
+      "runtime_errors": "Runtime errors",
+      "version": "The Woodpecker version this pipeline was executed on.",
+      "version_header": "Woodpecker version",
+      "debug": {
+        "title": "Debug",
+        "download_metadata": "Download metadata",
+        "metadata_download_error": "Error downloading metadata",
+        "metadata_download_successful": "Metadata downloaded successfully",
+        "no_permission": "You are not allowed to access the debug information",
+        "metadata_exec_title": "Re-run pipeline locally",
+        "metadata_exec_desc": "Download the metadata of this pipeline to run it locally. This allows you to fix problems and test changes before committing them. The Woodpecker CLI must be installed locally in the same version as the server."
+      },
+      "view": "View pipeline"
+    }
+  },
+  "org": {
+    "settings": {
+      "not_allowed": "You are not allowed to access the settings of this organization",
+      "secrets": {
+        "desc": "Organization secrets can be used in the pipelines of all repositories owned by the organization."
+      },
+      "registries": {
+        "desc": "Organization registry credentials can be added to use private images for all pipelines of an organization."
+      },
+      "agents": {
+        "desc": "Agents registered for this organization.",
+        "require_org_agents": {
+          "require": "Run pipelines only on organization agents",
+          "desc": "Workflows of this organization's repositories are only picked up by agents registered for this organization, not by server-wide agents.",
+          "saved": "Organization settings saved"
+        }
+      }
+    }
+  },
+  "admin": {
+    "settings": {
+      "settings": "Admin Settings",
+      "not_allowed": "You are not allowed to access server settings",
+      "secrets": {
+        "desc": "Global secrets can be used in the pipelines of all repositories.",
+        "warning": "These secrets are available to all users."
+      },
+      "registries": {
+        "desc": "Global registry credentials can be added to use private images for all pipelines.",
+        "warning": "These registry credentials are available to all users."
+      },
+      "agents": {
+        "agents": "Agents",
+        "desc": "Agents registered on this server.",
+        "none": "There are no agents yet.",
+        "id": "ID",
+        "add": "Add agent",
+        "save": "Save agent",
+        "show": "Show agents",
+        "created": "Agent created",
+        "saved": "Agent saved",
+        "deleted": "Agent deleted",
+        "name": {
+          "name": "Name",
+          "placeholder": "Name of the agent"
+        },
+        "no_schedule": {
+          "name": "Disable agent",
+          "placeholder": "Stop agent from taking new tasks"
+        },
+        "token": "Token",
+        "platform": {
+          "platform": "Platform",
+          "badge": "platform"
+        },
+        "backend": {
+          "backend": "Backend",
+          "badge": "backend"
+        },
+        "capacity": {
+          "capacity": "Capacity",
+          "desc": "The maximum amount of parallel pipelines executed by this agent.",
+          "badge": "capacity"
+        },
+        "custom_labels": {
+          "custom_labels": "Custom Labels",
+          "desc": "The custom labels set by the agent admin on agent startup."
+        },
+        "org": {
+          "badge": "org"
+        },
+        "version": "Version",
+        "last_contact": {
+          "last_contact": "Last contact",
+          "badge": "last contact"
+        },
+        "never": "Never",
+        "delete_confirm": "Do you really want to delete this agent? It will no longer be able to connect to the server.",
+        "edit_agent": "Edit agent",
+        "delete_agent": "Delete agent",
+        "filters": {
+          "name": "Filters",
+          "desc": "Server side enforced labels of agents to filter workflows",
+          "key": "Label name",
+          "value": "Filter value",
+          "delete": "Delete filter"
+        }
+      },
+      "queue": {
+        "queue": "Queue",
+        "desc": "Tasks waiting to be executed by agents.",
+        "pause": "Pause",
+        "resume": "Resume",
+        "paused": "Queue is paused",
+        "resumed": "Queue is resumed",
+        "tasks": "Tasks",
+        "task_running": "Task is running",
+        "task_pending": "Task is pending",
+        "task_waiting_on_deps": "Task is waiting on dependencies",
+        "agent": "agent",
+        "waiting_for": "waiting for",
+        "stats": {
+          "completed_count": "Completed Tasks",
+          "worker_count": "Free",
+          "running_count": "Running",
+          "pending_count": "Pending",
+          "waiting_on_deps_count": "Waiting on dependencies"
+        }
+      },
+      "users": {
+        "users": "Users",
+        "desc": "Users registered for this server.",
+        "login": "Username",
+        "email": "Email",
+        "avatar_url": "Avatar URL",
+        "save": "Save user",
+        "cancel": "Cancel",
+        "show": "Show users",
+        "add": "Add user",
+        "none": "There are no users yet.",
+        "delete_confirm": "Do you really want to delete this user? This will also delete all repositories owned by this user.",
+        "deleted": "User deleted",
+        "created": "User created",
+        "saved": "User saved",
+        "admin": {
+          "admin": "Admin",
+          "placeholder": "User is an admin",
+          "admin_warning": "This user is listed in WOODPECKER_ADMIN environment configuration. Revoking admin here lasts until the next server restart. To revoke it for good, also remove the user from your environment variables.",
+          "admin_env": "Admin (env)",
+          "admin_env_desc": "Admin because the user is listed in WOODPECKER_ADMIN.",
+          "admin_revoked": "Admin temporarily revoked",
+          "admin_revoked_desc": "The user is listed in WOODPECKER_ADMIN environment configuration, but admin was revoked here. They are admin again at their first sign in after the next server restart, unless they are removed from WOODPECKER_ADMIN."
+        },
+        "delete_user": "Delete user",
+        "edit_user": "Edit user",
+        "forge": "Forge"
+      },
+      "orgs": {
+        "orgs": "Organizations",
+        "desc": "Organizations owning repositories on this server.",
+        "none": "There are no organizations yet.",
+        "org_settings": "Organization settings",
+        "delete_org": "Delete organization",
+        "deleted": "Organization deleted",
+        "delete_confirm": "Do you really want to delete this organization? This will also delete all repositories owned by this organization.",
+        "view": "View organization"
+      },
+      "repos": {
+        "repos": "Repositories",
+        "desc": "Repositories that are or were activated on this server.",
+        "none": "There are no repositories yet.",
+        "view": "View repository",
+        "settings": "Repository settings",
+        "disabled": "Disabled",
+        "repair": {
+          "repair": "Repair all",
+          "success": "Repositories repaired"
+        }
+      }
+    }
+  },
+  "user": {
+    "settings": {
+      "settings": "User Settings",
+      "general": {
+        "general": "Account",
+        "language": "Language",
+        "theme": {
+          "theme": "Theme",
+          "light": "Light",
+          "dark": "Dark",
+          "auto": "Auto"
+        },
+        "pipeline_logs": {
+          "pipeline_logs": "Pipeline logs",
+          "collapse_groups": {
+            "collapse": "Collapse log groups by default",
+            "desc": "When opening a finished step, collapse all command groups to show only the outline."
+          }
+        }
+      },
+      "secrets": {
+        "desc": "User secrets can be used in the pipelines of all repositories owned by the user."
+      },
+      "registries": {
+        "desc": "User registry credentials can be added to use private images for all personal pipelines."
+      },
+      "cli_and_api": {
+        "cli_and_api": "CLI & API",
+        "desc": "Personal Access Token, CLI and API usage",
+        "token": "Personal Access Token",
+        "api_usage": "Example API Usage",
+        "cli_usage": "Example CLI Usage",
+        "download_cli": "Download CLI",
+        "reset_token": "Reset token",
+        "swagger_ui": "Swagger UI"
+      },
+      "agents": {
+        "desc": "Agents registered to your account repos.",
+        "require_user_agents": {
+          "require": "Run pipelines only on your agents",
+          "desc": "Workflows of your personal repositories are only picked up by agents registered to your account, not by server-wide agents.",
+          "saved": "User settings saved"
+        }
+      }
+    }
+  },
+  "secrets": {
+    "secrets": "Secrets",
+    "desc": "Secrets can be used in all pipelines of this repository.",
+    "none": "There are no secrets yet.",
+    "add": "Add secret",
+    "save": "Save secret",
+    "show": "Show secrets",
+    "name": "Name",
+    "value": "Value",
+    "note": "Note",
+    "delete_confirm": "Do you really want to delete this secret?",
+    "deleted": "Secret deleted",
+    "created": "Secret created",
+    "saved": "Secret saved",
+    "plugins": {
+      "images": "Available only for the following plugins",
+      "desc": "List of plugin images where this secret is available. Leave empty to allow all plugins and normal steps."
+    },
+    "events": {
+      "events": "Available at the following events",
+      "warning": "Exposing secrets to pull requests could allow bad actors to steal your secrets with a malicious pull request."
+    },
+    "edit": "Edit secret",
+    "delete": "Delete secret"
+  },
+  "registries": {
+    "registries": "Registries",
+    "credentials": "Registry credentials",
+    "desc": "Registry credentials can be added to use private images for pipelines.",
+    "none": "There are no registry credentials yet.",
+    "address": {
+      "address": "Address",
+      "desc": "Registry Address (e.g. docker.io)"
+    },
+    "show": "Show registries",
+    "save": "Save registry",
+    "add": "Add registry",
+    "view": "View registry",
+    "edit": "Edit registry",
+    "delete": "Delete registry",
+    "delete_confirm": "Do you really want to delete this registry?",
+    "created": "Registry credentials created",
+    "saved": "Registry credentials saved",
+    "deleted": "Registry credentials deleted"
+  },
+  "default": "default",
+  "info": "Info",
+  "global_level_secret": "global secret",
+  "org_level_secret": "organization secret",
+  "global_level_registry": "global registry",
+  "org_level_registry": "organization registry",
+  "login_to_cli": "Sign in to CLI",
+  "login_to_cli_description": "If you continue, you will be signed in to the CLI.",
+  "abort": "Abort",
+  "cli_login_success": "Sign-in to CLI successful",
+  "cli_login_failed": "Sign-in to CLI failed",
+  "cli_login_denied": "Sign-in to CLI denied",
+  "return_to_cli": "You can now close this tab and return to the CLI.",
+  "settings": "Settings",
+  "oauth_error": "Error while authenticating against OAuth provider",
+  "internal_error": "Internal error occurred",
+  "registration_closed": "The registration is closed",
+  "access_denied": "You are not allowed to access this instance",
+  "org_access_denied": "You are not allowed to access this organization",
+  "invalid_state": "The OAuth state is invalid",
+  "extensions": "Extensions",
+  "extensions_description": "Extensions are HTTP services that can be called by Woodpecker instead of using the builtin ones.",
+  "extension_endpoint_placeholder": "e.g. https://example.com/api",
+  "config_extension_endpoint": "Config extension endpoint",
+  "registry_extension_endpoint": "Registry extension endpoint",
+  "config_extension_exclusive": "Exclusive",
+  "config_extension_exclusive_desc": "If enabled, will skip all other ways of configuration fetching, including the forge.",
+  "secret_extension_endpoint": "Secret extension endpoint",
+  "extension_netrc": "Include netrc credentials",
+  "extension_netrc_desc": "Send forge netrc credentials to the extension.",
+  "extensions_signatures_public_key": "Public key for signatures",
+  "extensions_signatures_public_key_description": "This public key should be used by your extensions to verify webhook calls from Woodpecker.",
+  "extensions_configuration_saved": "Extensions configuration saved",
+  "require_approval": {
+    "desc": "Prevent malicious pipelines from exposing secrets or running harmful tasks by approving them before execution.",
+    "require_approval_for": "Approval requirements",
+    "none": "None",
+    "none_desc": "Every event triggers pipelines, including pull requests. This setting can be dangerous and is only recommended for private instances.",
+    "forks": "Pull request from forked repository",
+    "pull_requests": "All pull requests",
+    "all_events": "All events from forge",
+    "allowed_users": {
+      "allowed_users": "Allowed users",
+      "desc": "Pipelines created by the listed users never require approval."
+    }
+  },
+  "forges": "Forges",
+  "forges_desc": "Configure forges hosting repositories Woodpecker should run for.",
+  "add_forge": "Add forge",
+  "show_forges": "Show forges",
+  "github": "GitHub",
+  "gitlab": "GitLab",
+  "bitbucket": "Bitbucket",
+  "bitbucket_dc": "Bitbucket Data Center",
+  "gitea": "Gitea",
+  "forgejo": "Forgejo",
+  "addon": "Addon",
+  "forge_type": "Forge type",
+  "forge_name": "Display name",
+  "forge_name_placeholder": "Optional label shown on the login page",
+  "oauth_client_id": "OAuth Client ID",
+  "oauth_client_secret": "OAuth Client Secret",
+  "oauth_host": "OAuth host",
+  "merge_ref": "Merge ref",
+  "merge_ref_desc": "Ref to use for merge base. This is used to determine the diff for pull requests.",
+  "public_only": "Public only",
+  "public_only_desc": "Only show public repositories.",
+  "git_username": "Git username",
+  "git_username_desc": "Username for the Git user.",
+  "git_password": "Git password",
+  "git_password_desc": "Password or personal access token for the Git user.",
+  "executable": "Executable",
+  "executable_desc": "Path to the addon executable.",
+  "save": "Save",
+  "add": "Add",
+  "delete": "Delete",
+  "allowed_orgs": "Allowed organizations",
+  "allowed_orgs_desc": "Organizations whose members may log in using this forge, in addition to the global WOODPECKER_ORGS setting.",
+  "allowed_orgs_placeholder": "Organization name",
+  "skip_verify": "Skip SSL verification",
+  "skip_verify_desc": "Skip SSL verification for the API connection. This is not recommended for production use.",
+  "url": "URL",
+  "forge_managed_by_env": "The primary forge is managed by environment variables. Any changes to this forge will be reverted on a restart.",
+  "oauth_redirect_url": "OAuth redirect URL",
+  "forge_created": "Forge created",
+  "advanced_options": "Advanced options",
+  "leave_empty_to_keep_current_value": "Leave empty to keep current value",
+  "forge_deleted": "Forge deleted",
+  "forge_delete_confirm": "Do you really want to delete this forge? This will also delete all repositories, users and pipelines related to this forge.",
+  "edit_forge": "Edit forge",
+  "delete_forge": "Delete forge",
+  "no_forges": "There are no forges yet.",
+  "use_this_redirect_url_to_create": "Use this redirect URL to create or update the OAuth application.",
+  "developer_settings_to_create": "Go to the {0} and set up the OAuth application.",
+  "developer_settings": "developer settings",
+  "public_url_for_oauth_if": "Public URL for OAuth if different from URL ({0})",
+  "forge_saved": "Forge saved",
+  "fullscreen": "Fullscreen",
+  "help_translating": "You can help translate Woodpecker into your language on {0}.",
+  "weblate": "our Weblate",
+  "disabled": "Disabled",
+  "arc": {
+    "status": {
+      "success": "Succeeded",
+      "failure": "Failed",
+      "error": "Error",
+      "running": "In progress",
+      "started": "In progress",
+      "pending": "Queued",
+      "created": "Preparing",
+      "blocked": "Waiting for approval",
+      "killed": "Canceled",
+      "canceled": "Canceled",
+      "skipped": "Skipped",
+      "declined": "Declined"
+    },
+    "event": {
+      "push": "push",
+      "pull_request": "pull request",
+      "pull_request_closed": "pull request closed",
+      "pull_request_metadata": "pull request metadata",
+      "tag": "tag",
+      "release": "release",
+      "deployment": "deployment",
+      "cron": "schedule",
+      "manual": "manual"
+    },
+    "nav": {
+      "home": "Home",
+      "add_repo": "Add repository",
+      "admin": "Admin settings",
+      "account": "Your settings",
+      "logout": "Sign out",
+      "search": "Search or jump to",
+      "active": "{n} active runs",
+      "active_none": "No active runs",
+      "theme_light": "Switch to light theme",
+      "theme_dark": "Switch to dark theme",
+      "menu": "Menu"
+    },
+    "side": {
+      "workflows": "Workflows",
+      "all": "All workflows",
+      "explore": "Explore",
+      "branches": "Branches",
+      "pulls": "Pull requests",
+      "deployments": "Deployments",
+      "tests": "Tests",
+      "insights": "Insights",
+      "resources": "Resources",
+      "artifacts": "Artifacts",
+      "caches": "Caches",
+      "runners": "Agents",
+      "crons": "Schedules",
+      "settings": "Settings",
+      "new": "New workflow"
+    },
+    "home": {
+      "title": "Home",
+      "recent": "Recent runs",
+      "filter": "Find a repository",
+      "no_runs": "No runs yet",
+      "rate": "{rate} of the last {n} succeeded",
+      "empty": "No repositories connected",
+      "empty_text": "Connect a GitHub repository to run workflows on every push and pull request.",
+      "help": "New here? See how to get started"
+    },
+    "runs": {
+      "count": "{n} runs",
+      "search": "Search by message, branch or number",
+      "event": "Event",
+      "status": "Status",
+      "branch": "Branch",
+      "actor": "Actor",
+      "any": "Any",
+      "clear": "Clear filters",
+      "none": "No runs match these filters",
+      "none_text": "Clear the filters or try another search.",
+      "disabled": "This workflow is disabled and will not run on new events.",
+      "disable": "Disable workflow",
+      "enable": "Enable workflow",
+      "disable_ask": "Disable {name}?",
+      "disable_text": "It will not run on pushes or pull requests until you enable it. Past runs are kept.",
+      "menu": "Run menu",
+      "pull": "Pull request #{n}"
+    },
+    "run": {
+      "manual_title": "Manual run",
+      "cron_title": "Scheduled: {name}",
+      "deploy_title": "Deploy to {target}",
+      "summary": "Summary",
+      "jobs": "Jobs",
+      "details": "Run details",
+      "timeline": "Timeline",
+      "graph": "Graph",
+      "file": "Workflow file",
+      "changed": "Changed files",
+      "debug": "Debug",
+      "errors": "Configuration errors",
+      "warnings": "Configuration warnings",
+      "by": "Triggered by {who} via {event}",
+      "state": "Status",
+      "total": "Total duration",
+      "queued": "Time in queue",
+      "expected": "Usually {time}",
+      "artifacts": "Artifacts",
+      "rerun": "Re-run",
+      "rerun_all": "Re-run all jobs",
+      "rerun_failed": "Re-run failed jobs",
+      "rerun_job": "Re-run this job",
+      "rerun_job_text": "Also runs the jobs that depend on it",
+      "rerun_started": "Re-running as #{n}",
+      "cancel": "Cancel run",
+      "cancel_ask": "Cancel this run?",
+      "cancel_text": "Jobs in progress stop immediately.",
+      "canceled": "Cancellation requested",
+      "delete": "Delete run",
+      "delete_ask": "Delete run #{n}?",
+      "delete_text": "Logs and results are removed permanently.",
+      "deleted": "Run deleted",
+      "logs": "Download all logs",
+      "watch": "Notify when done",
+      "watching": "You will be notified",
+      "attempt": "Attempt {n}",
+      "attempt_latest": "Latest",
+      "rerun_of": "Re-run of #{n}",
+      "more": "More",
+      "deploy": "Deploy",
+      "approve": "Approve and run",
+      "decline": "Decline",
+      "blocked": "This run is waiting for approval",
+      "blocked_text": "Code from the pull request will run in CI. Review the changes before approving.",
+      "declined": "{who} declined this run",
+      "superseded": "Superseded by #{n}",
+      "canceled_by": "Canceled by {who}",
+      "no_jobs": "No jobs ran",
+      "config_errors": "The run could not start because of a configuration problem",
+      "job_error": "{job} did not finish",
+      "matrix": "{n} variants",
+      "matrix_done": "{done} of {total} done",
+      "annotations": "Annotations",
+      "level_error": "{n} errors",
+      "level_warning": "{n} warnings",
+      "level_notice": "{n} notices",
+      "to_log": "Log line {n}",
+      "show_all": "Show all ({n})",
+      "summaries": "Job summaries",
+      "tests": "Tests",
+      "commit": "Commit",
+      "view_run": "View run",
+      "on_runner": "Ran on {name}",
+      "waiting_for": "Waiting for {names}",
+      "waiting_runner": "Waiting for an agent"
+    },
+    "job": {
+      "search": "Search logs",
+      "prev": "Previous match",
+      "next": "Next match",
+      "no_match": "None",
+      "options": "Log display options",
+      "timestamps": "Show timestamps",
+      "wrap": "Wrap long lines",
+      "outline": "Collapse commands in finished steps",
+      "fullscreen": "Full screen",
+      "raw": "Download log",
+      "copy": "Copy log",
+      "delete_log": "Delete log",
+      "delete_log_ask": "Delete the log of {step}?",
+      "delete_log_text": "This cannot be undone.",
+      "earlier": "Show {n} earlier lines",
+      "no_log": "No output",
+      "not_started": "Starts after the previous steps",
+      "skipped": "This step did not run",
+      "exit": "Exit code {code}",
+      "to_error": "Jump to error",
+      "lines": "{n} lines",
+      "finished_in": "{ago} in {time}",
+      "load_failed": "Could not load the log",
+      "retry": "Retry",
+      "service": "service",
+      "line_link": "Link to line {n}",
+      "expand_all": "Expand all",
+      "collapse_all": "Collapse all"
+    },
+    "dispatch": {
+      "title": "Run workflow",
+      "branch": "Branch",
+      "workflow": "Workflow",
+      "all": "All manual workflows",
+      "needs": "Also runs {names}",
+      "run": "Run",
+      "extra": "Extra environment variables",
+      "name": "Name",
+      "value": "Value",
+      "add": "Add",
+      "remove": "Remove",
+      "required": "Required",
+      "none": "No workflow on this branch runs manually. Add event: manual to its when section.",
+      "failed": "Could not read the workflows",
+      "message": "Note",
+      "message_hint": "Shown as the title in the run list",
+      "filtered": "Nothing ran because no workflow matched"
+    },
+    "artifact": {
+      "name": "Name",
+      "size": "Size",
+      "files": "{n} files",
+      "from": "Produced by",
+      "expires_head": "Expires",
+      "browse": "Browse files",
+      "download": "Download",
+      "delete": "Delete",
+      "delete_ask": "Delete {name}?",
+      "delete_text": "This cannot be undone.",
+      "open": "Open preview",
+      "none": "No artifacts",
+      "none_text": "Use this command in a step to keep build output and reports with the run.",
+      "total": "{n} in total, {size}",
+      "run": "Run"
+    },
+    "cache": {
+      "key": "Key",
+      "scope": "Scope",
+      "size": "Size",
+      "used": "Last used",
+      "hits": "Hits",
+      "none": "No caches",
+      "none_text": "Cache repeated work such as dependency installs to speed up later runs.",
+      "usage": "{used} of 10 GB used",
+      "policy": "Entries unused for 14 days, or beyond 10 GB, are removed oldest first.",
+      "delete_ask": "Delete this cache?",
+      "delete_text": "The next run rebuilds it from scratch."
+    },
+    "tests": {
+      "title": "Tests",
+      "none": "No test results",
+      "none_text": "Upload JUnit XML to see failing, slow and flaky tests in one place.",
+      "failing": "Failing tests",
+      "failing_none": "No test failed in this period",
+      "slowest": "Slowest tests",
+      "flaky": "Flaky",
+      "flaky_text": "Switched between pass and fail {n} times",
+      "fail_rate": "Failed {failed} of {runs}",
+      "last_failed": "Last failure",
+      "passed": "{n} passed",
+      "failed": "{n} failed",
+      "skipped": "{n} skipped",
+      "test": "Test",
+      "results": "Recent results",
+      "slow_in_run": "Passed tests, slowest first"
+    },
+    "insights": {
+      "title": "Insights",
+      "days": "Last {n} days",
+      "runs": "Runs",
+      "rate": "Success rate",
+      "median": "Median duration",
+      "p95": "Slowest 5% take {time} or more",
+      "queue": "Median time in queue",
+      "busy": "Agent time",
+      "per_day": "Runs per day",
+      "duration_day": "Median duration per day",
+      "workflows": "Workflows",
+      "steps": "Steps that take the most time",
+      "step": "Step",
+      "share": "Share of total time",
+      "typical": "Typical",
+      "slow": "Slow",
+      "fails": "Failures",
+      "recovery": "Time to recover",
+      "none": "No runs in this period",
+      "canceled": "Canceled",
+      "table": "View as table",
+      "date": "Date",
+      "of_runs": "{n} runs"
+    },
+    "runners": {
+      "only": "only",
+      "title": "Agents",
+      "online": "Online",
+      "offline": "Offline",
+      "paused": "Paused",
+      "idle": "Idle",
+      "busy": "{n} of {cap} busy",
+      "queue": "Queue",
+      "queue_none": "Nothing is waiting",
+      "private": "A job from another repository",
+      "seen": "Last seen {ago}",
+      "waited": "Waiting for {time}",
+      "none": "No agents registered",
+      "manage": "Manage agents"
+    },
+    "deploy": {
+      "none": "No deployments",
+      "none_text": "Use Deploy on a successful run to record deployments here. Allow deployments in the repository settings first.",
+      "current": "Currently deployed",
+      "never": "Never deployed successfully"
+    },
+    "new": {
+      "title": "Create a workflow",
+      "text": "Pick a starter and GitHub opens the editor with it filled in. It runs as soon as you commit.",
+      "use": "Create on GitHub",
+      "node": "Node checks",
+      "node_text": "Cached install, type check, lint, tests and build.",
+      "python": "Python checks",
+      "python_text": "Cached dependencies and pytest results.",
+      "blank": "Blank workflow",
+      "blank_text": "Start from a single step.",
+      "inputs": "Manual run with inputs",
+      "inputs_text": "Ask for values such as a target, then run by hand.",
+      "help": "How to write a workflow"
+    },
+    "palette": {
+      "hint": "Repository, workflow, #number or command",
+      "none": "Nothing found",
+      "repos": "Repositories",
+      "runs": "Runs",
+      "pages": "Go to",
+      "actions": "Commands"
+    },
+    "common": {
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "page": "{from}–{to} of {total}",
+      "load_failed": "Could not load",
+      "retry": "Try again",
+      "copy": "Copy",
+      "find": "Find",
+      "none_found": "Nothing found"
+    },
+    "help": {
+      "title": "Help",
+      "lead": "New here? Start at the top. In a hurry? Search.",
+      "search": "Search help",
+      "contents": "Contents",
+      "none": "Try different words."
+    }
+  }
+}

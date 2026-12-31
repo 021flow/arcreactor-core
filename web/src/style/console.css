@@ -1,0 +1,195 @@
+.ansi-black-fg {
+  color: #5c6773;
+}
+.ansi-red-fg {
+  color: #ff7b6b;
+}
+.ansi-green-fg {
+  color: #5fdc9a;
+}
+.ansi-yellow-fg {
+  color: #f0c05a;
+}
+.ansi-blue-fg {
+  color: #6cb6ff;
+}
+.ansi-magenta-fg {
+  color: #d2a8ff;
+}
+.ansi-cyan-fg {
+  color: #56d4dd;
+}
+.ansi-white-fg {
+  color: #cdd5dc;
+}
+.ansi-bright-black-fg {
+  color: #7a8691;
+}
+.ansi-bright-red-fg {
+  color: #ff9d90;
+}
+.ansi-bright-green-fg {
+  color: #8cf0b8;
+}
+.ansi-bright-yellow-fg {
+  color: #ffd98a;
+}
+.ansi-bright-blue-fg {
+  color: #9ccfff;
+}
+.ansi-bright-magenta-fg {
+  color: #e2c5ff;
+}
+.ansi-bright-cyan-fg {
+  color: #8ceaf0;
+}
+.ansi-bright-white-fg {
+  color: #ffffff;
+}
+
+.ansi-black-bg {
+  background-color: #374151;
+}
+.ansi-red-bg {
+  background-color: #cc0000;
+}
+.ansi-green-bg {
+  background-color: #4e9a06;
+}
+.ansi-yellow-bg {
+  background-color: #c4a000;
+}
+.ansi-blue-bg {
+  background-color: #729fcf;
+}
+.ansi-magenta-bg {
+  background-color: #75507b;
+}
+.ansi-cyan-bg {
+  background-color: #06989a;
+}
+.ansi-white-bg {
+  background-color: #d3d7cf;
+}
+.ansi-bright-black-bg {
+  background-color: #555753;
+}
+.ansi-bright-red-bg {
+  background-color: #ef2929;
+}
+.ansi-bright-green-bg {
+  background-color: #8ae234;
+}
+.ansi-bright-yellow-bg {
+  background-color: #fce94f;
+}
+.ansi-bright-blue-bg {
+  background-color: #32afff;
+}
+.ansi-bright-magenta-bg {
+  background-color: #ad7fa8;
+}
+.ansi-bright-cyan-bg {
+  background-color: #34e2e2;
+}
+.ansi-bright-white-bg {
+  background-color: #ffffff;
+}
+
+.code-box-log .ansi-black-fg {
+  color: #5c6773;
+}
+.code-box-log .ansi-red-fg {
+  color: #ff7b6b;
+}
+.code-box-log .ansi-green-fg {
+  color: #5fdc9a;
+}
+.code-box-log .ansi-yellow-fg {
+  color: #f0c05a;
+}
+.code-box-log .ansi-blue-fg {
+  color: #6cb6ff;
+}
+.code-box-log .ansi-magenta-fg {
+  color: #d2a8ff;
+}
+.code-box-log .ansi-cyan-fg {
+  color: #56d4dd;
+}
+.code-box-log .ansi-white-fg {
+  color: #cdd5dc;
+}
+.code-box-log .ansi-bright-black-fg {
+  color: #7a8691;
+}
+.code-box-log .ansi-bright-red-fg {
+  color: #ff9d90;
+}
+.code-box-log .ansi-bright-green-fg {
+  color: #8cf0b8;
+}
+.code-box-log .ansi-bright-yellow-fg {
+  color: #ffd98a;
+}
+.code-box-log .ansi-bright-blue-fg {
+  color: #9ccfff;
+}
+.code-box-log .ansi-bright-magenta-fg {
+  color: #e2c5ff;
+}
+.code-box-log .ansi-bright-cyan-fg {
+  color: #8ceaf0;
+}
+.code-box-log .ansi-bright-white-fg {
+  color: #ffffff;
+}
+
+.code-box-log .ansi-black-bg {
+  background-color: #666666;
+}
+.code-box-log .ansi-red-bg {
+  background-color: #ff7070;
+}
+.code-box-log .ansi-green-bg {
+  background-color: #b0f986;
+}
+.code-box-log .ansi-yellow-bg {
+  background-color: #c6c502;
+}
+.code-box-log .ansi-blue-bg {
+  background-color: #8db7e0;
+}
+.code-box-log .ansi-magenta-bg {
+  background-color: #f271fb;
+}
+.code-box-log .ansi-cyan-bg {
+  background-color: #6bf7ff;
+}
+.code-box-log .ansi-white-bg {
+  background-color: #9ca3af;
+}
+.code-box-log .ansi-bright-black-bg {
+  background-color: #838887;
+}
+.code-box-log .ansi-bright-red-bg {
+  background-color: #ff3333;
+}
+.code-box-log .ansi-bright-green-bg {
+  background-color: #00ff00;
+}
+.code-box-log .ansi-bright-yellow-bg {
+  background-color: #fffc67;
+}
+.code-box-log .ansi-bright-blue-bg {
+  background-color: #6871ff;
+}
+.code-box-log .ansi-bright-magenta-bg {
+  background-color: #ff76ff;
+}
+.code-box-log .ansi-bright-cyan-bg {
+  background-color: #60fcff;
+}
+.code-box-log .ansi-bright-white-bg {
+  background-color: #e6e3e3;
+}

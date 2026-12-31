@@ -1,0 +1,7 @@
+.pnpm-store/
+pnpm-lock.yaml
+dist
+coverage/
+LICENSE
+src/assets/locales/*.json
+!src/assets/locales/en.json

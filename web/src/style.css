@@ -1,0 +1,527 @@
+@reference "./tailwind.css";
+
+/* 글꼴(모두 SIL Open Font License 1.1, http://scripts.sil.org/OFL):
+   Michroma, Copyright 2011 The Michroma Project Authors / Geist, Copyright 2024 The Geist Project Authors */
+@font-face {
+  font-family: 'Michroma';
+  font-weight: 400;
+  font-display: swap;
+  src: url('~/assets/fonts/michroma.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('~/assets/fonts/geist.woff2') format('woff2');
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --arc: #0a7fc2;
+  --page: #f3f5f8;
+  --panel: #ffffff;
+  --panel-2: #f7f9fb;
+  --line: #dde3ea;
+  --line-2: #c5ced8;
+  --hover: #0b2a4408;
+  --ink: #10171e;
+  --ink-2: #4b5966;
+  --ink-3: #6b7985;
+  --ok: #16794f;
+  --bad: #c5341c;
+  --warn: #8a5a00;
+  --run: #0a7fc2;
+  --idle: #7b8893;
+  --glow: transparent;
+  --panel-shadow: 0 1px 2px #0b1c2c0a;
+  --code: #0b0e12;
+  /* 판의 바탕. 밝은 테마에는 배경의 원자로가 없으므로 불투명하다 */
+  --glass: var(--panel);
+  --glass-code: var(--code);
+  --glass-top: var(--panel);
+  --glass-filter: none;
+  --chart-1: #0a7fc2;
+  --chart-ok: #16794f;
+  --chart-bad: #c5341c;
+  --chart-idle: #a3aeb8;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --arc: #7fd0ff;
+  --page: #06080a;
+  --panel: #0e1216;
+  --panel-2: #13181d;
+  --line: #ffffff14;
+  --line-2: #ffffff2b;
+  --hover: #ffffff0a;
+  --ink: #f1f4f7;
+  --ink-2: #b9c3cc;
+  --ink-3: #9ba7b2;
+  --ok: #5fdcae;
+  --bad: #ff7a5e;
+  --warn: #f0b768;
+  --run: #7fd0ff;
+  --idle: #7a8691;
+  --glow: color-mix(in srgb, var(--arc) 16%, transparent);
+  --panel-shadow: inset 0 1px 0 #ffffff0d, 0 16px 36px -26px #000;
+  --code: #07090b;
+  /* 뒤의 원자로가 비치는 판. 가장 밝은 곳(코어)이 뒤에 와도 글자가 읽히게 살짝 누르고 흐린다 */
+  --glass: color-mix(in srgb, #0e1216 42%, transparent);
+  --glass-code: color-mix(in srgb, #07090b 55%, transparent);
+  --glass-top: color-mix(in srgb, #0e1216 72%, transparent);
+  --glass-filter: blur(2px) brightness(0.72);
+  --chart-1: #3d9bd6;
+  --chart-ok: #1f9e74;
+  --chart-bad: #e8604a;
+  --chart-idle: #55616c;
+}
+
+/* Woodpecker 에서 온 설정 화면들도 같은 색을 쓴다 */
+:root {
+  --wp-background-100: var(--panel);
+  --wp-background-200: var(--panel);
+  --wp-background-300: var(--page);
+  --wp-background-400: var(--line);
+  --wp-background-500: var(--line-2);
+  --wp-text-100: var(--ink);
+  --wp-text-200: var(--ink);
+  --wp-text-alt-100: var(--ink-2);
+  --wp-primary-100: var(--panel-2);
+  --wp-primary-200: var(--panel-2);
+  --wp-primary-300: var(--panel);
+  --wp-primary-text-100: var(--ink);
+  --wp-control-neutral-100: var(--panel-2);
+  --wp-control-neutral-200: color-mix(in srgb, var(--panel-2), var(--ink) 7%);
+  --wp-control-neutral-300: var(--line-2);
+  --wp-control-neutral-400: var(--ink-3);
+  --wp-control-info-100: #14689c;
+  --wp-control-info-200: #10557f;
+  --wp-control-info-300: #2b85bd;
+  --wp-control-ok-100: #14724f;
+  --wp-control-ok-200: #105f42;
+  --wp-control-ok-300: #1f8d64;
+  --wp-error-100: var(--bad);
+  --wp-error-200: #a53522;
+  --wp-error-300: #c04a34;
+  --wp-state-neutral-100: var(--idle);
+  --wp-state-ok-100: var(--ok);
+  --wp-state-info-100: var(--run);
+  --wp-state-warn-100: var(--warn);
+  --wp-hint-warn-100: color-mix(in srgb, var(--warn) 12%, var(--panel));
+  --wp-hint-warn-200: color-mix(in srgb, var(--warn) 45%, transparent);
+  --wp-code-inline-100: color-mix(in srgb, var(--ink) 8%, transparent);
+  --wp-code-inline-200: color-mix(in srgb, var(--ink) 12%, transparent);
+  --wp-code-inline-text-100: var(--ink);
+  --wp-code-100: #12171c;
+  --wp-code-200: #0d1114;
+  --wp-code-300: var(--code);
+  --wp-code-text-100: #cdd5dc;
+  --wp-code-text-alt-100: #76828d;
+  --wp-link-100: var(--arc);
+  --wp-link-200: color-mix(in srgb, var(--arc), var(--ink) 35%);
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.006em;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--arc);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--arc) 32%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent;
+}
+
+/* 공용 모양은 components 층에 둔다. 그래야 화면마다 붙인 유틸리티 클래스(md:hidden 등)가 이긴다 */
+@layer components {
+  /* ── 공용 모양 ────────────────────────────────────────── */
+  .panel {
+    background: var(--glass);
+    backdrop-filter: var(--glass-filter);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--panel-shadow);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 46px;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+  }
+
+  .btn {
+    @apply inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    height: 34px;
+    border: 1px solid var(--line-2);
+    background: var(--panel-2);
+    color: var(--ink);
+  }
+
+  .btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--panel-2), var(--ink) 8%);
+  }
+
+  .btn-primary {
+    border-color: transparent;
+    background: linear-gradient(180deg, #2592d3, #146fa8);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #33a3e6, #197db9);
+  }
+
+  .btn-danger {
+    color: var(--bad);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bad) 14%, var(--panel-2));
+  }
+
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-2);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--hover);
+    color: var(--ink);
+  }
+
+  .btn-icon {
+    width: 34px;
+    padding: 0;
+  }
+
+  .field {
+    @apply w-full rounded-lg px-3 text-sm;
+    height: 34px;
+    border: 1px solid var(--line-2);
+    background: var(--panel-2);
+    color: var(--ink);
+  }
+
+  .field::placeholder {
+    color: var(--ink-3);
+  }
+
+  textarea.field {
+    height: auto;
+    padding-block: 0.5rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 100%;
+    height: 22px;
+    padding: 0 0.5rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--arc) 11%, transparent);
+    color: color-mix(in srgb, var(--arc), var(--ink) 22%);
+    font: 500 0.75rem var(--font-mono);
+  }
+
+  .link {
+    color: color-mix(in srgb, var(--arc), var(--ink) 12%);
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  .menu {
+    min-width: 12rem;
+    padding: 0.375rem;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    box-shadow: 0 18px 50px -12px #0009;
+  }
+
+  .menu-item {
+    @apply flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm;
+    color: var(--ink);
+  }
+
+  .menu-item:is(:hover, :focus-visible, [aria-selected='true']):not(:disabled) {
+    outline: none;
+    background: color-mix(in srgb, var(--arc) 13%, transparent);
+  }
+
+  .menu-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.data {
+    width: 100%;
+    font-size: 0.875rem;
+  }
+
+  table.data th {
+    padding: 0.5rem 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  table.data td {
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  table.data tbody tr:hover {
+    background: var(--hover);
+  }
+
+  table.data :is(th, td).num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skeleton {
+    border-radius: 6px;
+    background: linear-gradient(
+        100deg,
+        var(--hover) 30%,
+        color-mix(in srgb, var(--ink) 9%, transparent) 50%,
+        var(--hover) 70%
+      )
+      0 0 / 220% 100%;
+    animation: skeleton 1.4s linear infinite;
+  }
+
+  @keyframes skeleton {
+    to {
+      background-position: -220% 0;
+    }
+  }
+
+  .markdown {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .markdown > :first-child {
+    margin-top: 0;
+  }
+
+  .markdown :is(h1, h2, h3, h4) {
+    margin: 1.1em 0 0.5em;
+    font-weight: 600;
+  }
+
+  .markdown h1 {
+    font-size: 1.25rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.1rem;
+  }
+
+  .markdown :is(p, ul, ol, pre, table, blockquote, details) {
+    margin: 0.6em 0;
+  }
+
+  .markdown ul {
+    padding-left: 1.4em;
+    list-style: disc;
+  }
+
+  .markdown ol {
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+
+  .markdown a {
+    color: var(--arc);
+    text-decoration: underline;
+  }
+
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .markdown :is(th, td) {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+  }
+
+  .markdown th {
+    background: var(--panel-2);
+    font-weight: 600;
+  }
+
+  .markdown pre {
+    padding: 0.8rem 1rem;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: var(--code);
+    color: #cdd5dc;
+  }
+
+  .markdown blockquote {
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--line-2);
+    color: var(--ink-2);
+  }
+}
+
+/* 비치는 판 위의 글자에는 옅은 어둠을 둘러, 뒤에 밝은 부분이 와도 읽히게 한다 */
+:root[data-theme='dark'] :is(.panel, .log-panel, aside) {
+  text-shadow:
+    0 0 2px #05070a,
+    0 0 5px #05070a,
+    0 0 9px #05070acc;
+}
+
+:root[data-theme='dark'] :is(.btn, .chip, .field, .menu) {
+  text-shadow: none;
+}
+
+/* ── 원자로 ───────────────────────────────────────────── */
+#arc-stage {
+  display: none;
+}
+
+:root[data-theme='dark'] #arc-stage {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050608;
+}
+
+#arc-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* WebGL 이 없으면 아이콘을 크게 깔아 대신한다 */
+:root[data-arc-flat] #arc-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/favicon.svg') 115% 130% / 70vmin no-repeat;
+  opacity: 0.16;
+}
+
+:root[data-arc-flat][data-arc-view='login'] #arc-stage::before {
+  background-position: 22% 50%;
+  opacity: 0.9;
+}
+
+:root[data-arc-flat] #arc-stage canvas {
+  display: none;
+}
+
+/* ── 알림 ─────────────────────────────────────────────── */
+.vue-notification-group {
+  padding: 0 1rem 1rem;
+}
+
+.vue-notification.vue-notification {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--arc);
+  border-radius: 10px;
+  background: var(--panel) !important;
+  color: var(--ink);
+  box-shadow: 0 18px 50px -12px #0009;
+}
+
+.vue-notification.success {
+  border-left-color: var(--ok);
+}
+
+.vue-notification.error {
+  border-left-color: var(--bad);
+}
+
+.vue-notification.warn {
+  border-left-color: var(--warn);
+}
+
+.vue-notification .notification-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ── Woodpecker 에서 온 화면의 코드 상자 ─────────────── */
+.code-box {
+  @apply rounded-lg p-4 text-sm break-words;
+  background: var(--code);
+  color: #cdd5dc;
+  white-space: pre-wrap;
+}
+
+.code-box-inline,
+code:not(pre > code) {
+  @apply bg-wp-code-inline-100 rounded-md px-1.5 py-0.5 text-[0.9em];
+}
+
+/* 기기에서 "투명도 줄이기"를 켜면 비치지 않게 한다 */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme='dark'] {
+    --glass: var(--panel);
+    --glass-code: var(--code);
+    --glass-top: var(--panel);
+    --glass-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app *,
+  #app *::before,
+  #app *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

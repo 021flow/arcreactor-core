@@ -1,0 +1,74 @@
+# Node 프로젝트 검사: 설치(캐시) → 타입 → lint → 테스트 → 빌드. 없는 스크립트는 건너뛴다.
+inputs:
+  node:
+    description: node 이미지 버전
+    default: "22"
+  setup:
+    description: 설치 전에 돌릴 명령(apt-get 등)
+    type: list
+    default: []
+  test:
+    description: 테스트 명령. 결과를 JUnit 으로 내면 화면의 테스트 탭에 보인다
+    default: npm test --if-present
+  artifacts:
+    description: 빌드 뒤 올릴 경로(비우면 올리지 않는다)
+    default: ""
+
+workflow:
+  labels:
+    pool: linux
+  when:
+    - event: pull_request
+    - event: push
+      branch: ${CI_REPO_DEFAULT_BRANCH}
+    - event: manual
+  steps:
+    - name: install
+      image: node:{{ inputs.node }}-bookworm
+      environment: &env
+        CI: "true"
+      commands:
+        - "{{ inputs.setup }}"
+        - |
+          if [ -f pnpm-lock.yaml ]; then
+            corepack enable && pnpm config set store-dir /root/.pnpm-store --global
+            arc cache run --key "pnpm-{{ inputs.node }}-$(arc hash pnpm-lock.yaml)" --restore-key "pnpm-{{ inputs.node }}-" \
+              --path /root/.pnpm-store -- pnpm install --frozen-lockfile --prefer-offline
+          elif [ -f yarn.lock ]; then
+            corepack enable
+            arc cache run --key "yarn-{{ inputs.node }}-$(arc hash yarn.lock)" --restore-key "yarn-{{ inputs.node }}-" \
+              --path /usr/local/share/.cache/yarn -- yarn install --frozen-lockfile --prefer-offline
+          else
+            arc cache run --key "npm-{{ inputs.node }}-$(arc hash package-lock.json)" --restore-key "npm-{{ inputs.node }}-" \
+              --path /root/.npm -- npm ci --prefer-offline --no-audit --no-fund
+          fi
+    - name: type-check
+      image: node:{{ inputs.node }}-bookworm
+      environment: *env
+      commands:
+        - npm run --if-present type-check
+    - name: lint
+      image: node:{{ inputs.node }}-bookworm
+      environment: *env
+      commands:
+        - npm run --if-present lint
+    - name: test
+      image: node:{{ inputs.node }}-bookworm
+      environment: *env
+      commands:
+        - "{{ inputs.test }}"
+    - name: build
+      image: node:{{ inputs.node }}-bookworm
+      environment:
+        CI: "true"
+        ARTIFACTS: "{{ inputs.artifacts }}"
+      commands:
+        - npm run --if-present build
+        - '[ -z "$ARTIFACTS" ] || arc artifact upload build $ARTIFACTS'
+    - name: report
+      image: node:{{ inputs.node }}-bookworm
+      when:
+        - status: [success, failure]
+      commands:
+        - |
+          for f in junit.xml test-results/*.xml reports/junit/*.xml; do [ ! -f "$f" ] || arc test "$f"; done

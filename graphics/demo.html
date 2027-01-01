@@ -3,6 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arc Reactor Core · Interactive preview</title>
+<meta name="description" content="Rotate a WebGL reactor, customize its lights and effects, and embed it in your own web app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ARC REACTOR CORE · Interactive WebGL playground">
+<meta property="og:description" content="Choose a design, move the lights and share your own reactor. Try it right in your browser.">
+<meta property="og:url" content="https://arcreactor-core.021flow.com/">
+<meta property="og:image" content="https://arcreactor-core.021flow.com/social/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arc Reactor Core with copper windings and a luminous blue core">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arcreactor-core.021flow.com/social/preview.png">
+<link rel="canonical" href="https://arcreactor-core.021flow.com/">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--accent:#8cdcff;--border:#28323b}
@@ -82,9 +94,24 @@ footer .credits{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:10
 footer .legal{width:100%;line-height:1.7;overflow-wrap:anywhere}
 footer .legal a{text-decoration:underline}
 @media(max-width:760px){header{flex-wrap:wrap}footer .tech{text-align:left}.github{gap:6px;padding:5px 7px}}
+#share{margin:16px 0 22px;padding-top:14px;border-top:1px solid var(--border)}
+#share .row{justify-content:flex-start;gap:8px;margin-top:9px}
+#share button{padding:6px 10px}
+#share button:first-child{border-color:var(--accent);color:var(--accent)}
+#share output,#share p,#gallery p{font-size:12px;max-width:none;margin:6px 0;display:block}
+#shareURL{width:100%;padding:8px;background:#101c26;color:white;border:1px solid var(--border)}
+#gallery{width:min(1220px,92%);margin:0 auto 44px;border-top:1px solid var(--border);padding-top:32px}
+#gallery h2{font-size:clamp(26px,4vw,44px);letter-spacing:-.045em;margin:6px 0 18px}
+#scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#scenes button{text-align:left;padding:0 0 14px;overflow:hidden;border-radius:14px}
+#scenes img{width:100%;display:block;aspect-ratio:48/25;margin-bottom:14px}
+#scenes strong,#scenes span{display:block;padding:0 16px}
+#scenes strong{color:#eef7ff;font:600 17px system-ui;margin-bottom:6px}
+#scenes span{color:var(--accent)}
+@media(max-width:620px){#scenes{grid-template-columns:1fr}#gallery .row{gap:4px}}
 </style></head>
 <body id="top">
-<header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
+<header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a href="#gallery">Gallery</a><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
 <a class="github" id="github" href="https://github.com/021flow/arcreactor-core" target="_blank" rel="noopener noreferrer">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.5 7.2 1-5.2 5 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2-5.2-5 7.2-1Z"/></svg>
 GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidden>Private</span></a></div></header>
@@ -115,11 +142,28 @@ GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidd
 </div>
 <div class="row"><button id="savePreset">Export preset</button><button id="loadPreset">Import preset</button><input hidden type="file" accept=".json" id="presetFile"></div>
 <small role="status" id="presetStatus"></small>
+<div id="share">
+<small>SHARE THIS REACTOR</small>
+<p>Only visual settings are shared. Your usage and files stay local.</p>
+<div class="row"><button data-network="copy">Copy link</button><button data-network="x">X</button><button data-network="linkedin">LinkedIn</button><button data-network="facebook">Facebook</button></div>
+<output id="shareStatus" role="status"></output>
+<input id="shareURL" readonly hidden aria-label="Reactor share link">
+</div>
 <div class="row"><small>HTML</small><label><input type="checkbox" id="local"> Local file</label><button id="copy">Copy code</button></div>
 <pre><code></code></pre>
 <a download href="./v/1.0.0-rc.2/arc-reactor.js">Download arc-reactor.js ↓</a>
 </section>
 </main>
+<section id="gallery" aria-labelledby="gallery-title">
+<div class="row"><small>LIVE EXAMPLES</small><a href="https://github.com/021flow/arcreactor-core/releases/tag/v1.0.0-rc.2">Release &amp; video ↗</a></div>
+<h2 id="gallery-title">Made with ARC REACTOR CORE</h2>
+<div id="scenes">
+<button data-example="classic"><img loading="lazy" src="./social/classic.jpg" alt=""><strong>AI assistant</strong><span>Thinking · Orbit ↗</span></button>
+<button data-example="hex"><img loading="lazy" src="./social/hex.jpg" alt=""><strong>Streaming console</strong><span>Streaming · Helix ↗</span></button>
+<button data-example="delta"><img loading="lazy" src="./social/delta.jpg" alt=""><strong>Build monitor</strong><span>Success · Starlight ↗</span></button>
+</div>
+<p>Try a preset in the playground, then copy the HTML for your project.</p>
+</section>
 <section id="install" aria-labelledby="install-title">
   <div class="row"><small>GET STARTED</small><a href="#top">Back to preview ↑</a></div>
   <h2 id="install-title">Installation</h2>
@@ -184,7 +228,7 @@ go run ./cmd/arc-demo</code></pre>
 <a id="contact" href="https://github.com/WayneRyu021">Contact Wayne Ryu</a></div>
 <div class="tech"><span>ARC REACTOR CORE · 1.0.0-rc.2</span><span>WebGL / SVG fallback · Zero runtime dependencies</span></div>
 <div class="credits"><b>100% AI-CODED</b><a href="https://github.com/021flow/arcreactor-core/blob/main/LICENSE">MIT LICENSE ↗</a><span>Original graphics code · Human-directed. AI-generated.</span></div>
-<div class="legal">© 2027 Wayne Ryu · 021flow · <a href="https://github.com/021flow/arcreactor-core/blob/main/NOTICE.md">License scope &amp; credits</a><br>
+<div class="legal">Anonymous page and interaction counts help improve the demo. No tracking cookies.<br>© 2027 Wayne Ryu · 021flow · <a href="https://github.com/021flow/arcreactor-core/blob/main/NOTICE.md">License scope &amp; credits</a><br>
 Independent fan project. Not affiliated with Marvel Studios or Disney. Third-party rights in the Tribute design and lettering are excluded.</div>
 </footer>
 <script type="module">
@@ -402,13 +446,76 @@ presetFile.onchange = async () => {
   if (!file) return;
   try {
     if (file.size > 8192) throw new Error();
-    applyPreset(core, JSON.parse(await file.text()));
+    displayPreset(JSON.parse(await file.text()));
+    status.textContent = "Preset applied";
+  } catch { status.textContent = "Cannot load this preset"; }
+  presetFile.value = "";
+};
+function displayPreset(data) {
+    applyPreset(core,data);
     stand.checked = core.hasAttribute('stand');
     buttons.forEach(b => b.setAttribute('aria-pressed',String(b.textContent.toLowerCase() === (core.getAttribute('state') || 'default'))));
     refreshPanel();
-    status.textContent = 'Preset applied';
-  } catch { status.textContent = 'Cannot load this preset'; }
-  presetFile.value = '';
+}
+
+const allowedSources=['github','instagram','threads','x','linkedin','facebook','geeknews'];
+const utm=new URL(location.href).searchParams.get('utm_source');
+const ref=document.referrer ? new URL(document.referrer).hostname : '';
+const sourceName=allowedSources.includes(utm) ? utm :
+  allowedSources.find(site=>ref===site+'.com'||ref.endsWith('.'+site+'.com')) || (ref?'other':'direct');
+function countEvent(action) {
+  if (navigator.doNotTrack==='1'||navigator.globalPrivacyControl||!location.protocol.startsWith('http')) return;
+  fetch('./events/'+sourceName+'/'+action,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+}
+countEvent('view');
+repo.addEventListener('click',()=>countEvent('github'));
+copy.addEventListener('click',()=>countEvent('copy-code'));
+document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',()=>countEvent('download')));
+document.querySelector('#visuals').addEventListener('click',()=>countEvent('customize'),{once:true});
+function loadShared(){
+  if (!location.hash.startsWith('#preset='))return;
+  try{
+    const key=location.hash.slice(8);
+    if(key.length>3000||!/^[A-Za-z0-9_-]+$/.test(key))throw Error();
+    displayPreset(JSON.parse(atob(key.replaceAll('-','+').replaceAll('_','/'))));
+    status.textContent='Shared preset loaded';
+    countEvent('open-preset');
+  }catch{ status.textContent='Invalid preset link'; }
+}
+loadShared();
+window.addEventListener('hashchange',loadShared);
+const shareStatus=document.querySelector('#shareStatus');
+const manual=document.querySelector('#shareURL');
+for(const btn of document.querySelectorAll('[data-network]'))btn.onclick=async()=>{
+  const network=btn.dataset.network;
+  const link=new URL('./',location.href);
+  const key=btoa(JSON.stringify(exportPreset(core))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  if(network!=='copy')link.searchParams.set('utm_source',network);
+  link.hash='preset='+key;
+  manual.hidden=true;
+  countEvent('share');
+  if(network==='copy'){
+    try {await navigator.clipboard.writeText(link.href);shareStatus.textContent='Preset link copied';}
+    catch {manual.hidden=false;manual.value=link.href;manual.select();shareStatus.textContent='Copy the selected link';}
+    return;
+  }
+  const target=new URL({x:'https://twitter.com/intent/tweet',linkedin:'https://www.linkedin.com/sharing/share-offsite/',facebook:'https://www.facebook.com/sharer/sharer.php'}[network]);
+  target.searchParams.set(network==='facebook'?'u':'url',link.href);
+  if(network==='x')target.searchParams.set('text','Try my ARC REACTOR CORE preset');
+  window.open(target.href,'_blank','noopener,noreferrer');
+};
+const scenes={
+  classic:{state:'thinking',effect:'orbit',view:'-23 10'},
+  hex:{state:'streaming',effect:'helix',view:'18 7'},
+  delta:{state:'success',effect:'starlight',view:'-18 15',stand:''}
+};
+for(const btn of document.querySelectorAll('[data-example]'))btn.onclick=()=>{
+  const variant=btn.dataset.example;
+  displayPreset({version:1,attributes:{variant,...scenes[variant]}});
+  history.replaceState(null,'',location.pathname+location.search);
+  core.scrollIntoView({block:'center'});
+  status.textContent='Example applied';
+  countEvent('gallery');
 };
 </script>
 </body></html>

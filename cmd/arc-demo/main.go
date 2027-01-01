@@ -34,6 +34,16 @@ func githubStats(path string) http.HandlerFunc {
 func demo() http.Handler { return playground("") }
 func playground(cache string) http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /events/{source}/{event}", recordEvent)
+	mux.HandleFunc("GET /social/{name}", func(w http.ResponseWriter, r *http.Request) {
+		file := "social/" + r.PathValue("name")
+		if _, err := graphics.Social.ReadFile(file); err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		http.ServeFileFS(w, r, graphics.Social, file)
+	})
 	if cache != "" {
 		mux.HandleFunc("GET /github.json", githubStats(cache))
 	}
@@ -64,7 +74,7 @@ func playground(cache string) http.Handler {
 			}
 			w.Header().Set("Content-Type", mime+"; charset=utf-8")
 			w.Header().Set("X-Content-Type-Options", "nosniff")
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'")
 			if _, err := io.WriteString(w, body); err != nil {
 				log.Print(err)
 			}

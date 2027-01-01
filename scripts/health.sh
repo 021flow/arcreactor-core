@@ -7,6 +7,7 @@ version=$(cat graphics/version.txt)
 test "$(fetch healthz)" = "$version"
 fetch '' | cmp - graphics/demo.html
 fetch controls.js | cmp - graphics/controls.js
+fetch social/preview.png | cmp - graphics/social/preview.png
 for file in graphics/versions/*/arc-reactor.js; do
   fetch "v/${file#graphics/versions/}" | cmp - "$file"
 done

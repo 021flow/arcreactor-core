@@ -17,3 +17,6 @@ var Versions embed.FS
 
 //go:embed version.txt
 var Version string
+
+//go:embed social/*
+var Social embed.FS

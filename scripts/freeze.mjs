@@ -10,6 +10,7 @@ for(const path of ['README.md','graphics/demo.html','cmd/arc-demo/main_test.go']
     .replaceAll('-'+previous+'.tgz','-'+version+'.tgz')
     .replaceAll('ARC REACTOR CORE · '+previous,'ARC REACTOR CORE · '+version)
     .replaceAll('badge/version-'+previous.replaceAll('-','--')+'-', 'badge/version-'+version.replaceAll('-','--')+'-')
+    .replaceAll('/releases/tag/v'+previous,'/releases/tag/v'+version)
     .replaceAll('controls.js?v='+previous,'controls.js?v='+version));
 }
 await writeFile('graphics/version.txt',version);

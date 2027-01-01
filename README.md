@@ -16,6 +16,10 @@ Embed an animated, three-dimensional arc reactor in a web page. The renderer dra
 
 ![Classic copper coils and the Tribute glass case rendered by the library](https://raw.githubusercontent.com/021flow/arcreactor-core/main/docs/reactors.png)
 
+[Explore live examples](https://arcreactor-core.021flow.com/#gallery) · [RC2 release and video](https://github.com/021flow/arcreactor-core/releases/tag/v1.0.0-rc.2)
+
+Use **Copy link** to share a preset with its camera, lighting, effects and visual options. Token counts, limits and file paths stay out of shared links.
+
 ## Rendering
 
 The WebGL renderer uses GGX specular highlights, brushed steel, individual copper turns with terminal screws, layered glass reflections and shadows below the stand. Choose **High** or **Static** to sample additional contact shadows. Use **View & lighting** to see the reflections move. The SVG fallback remains a simplified still illustration.

@@ -28,3 +28,7 @@ Prefer `npm ci && npm run verify` followed by `bash scripts/deploy.sh` for a rel
 The user timer `arc-core-stars.timer` runs a separate oneshot service every ten minutes. It uses the host's authenticated GitHub CLI to write only the star count and private flag to a local cache. The server accepts the cache path through `-github-cache`. No credential is passed to the browser. Failed refreshes preserve the last successful snapshot. Without the cache the link remains available and the count displays a dash.
 
 Install both star units and the demo service under `~/.config/systemd/user/`, run `systemctl --user daemon-reload`, then `systemctl --user enable --now arc-core-stars.timer` and restart the demo. Check `/github.json` and the timer journal after changing repository visibility.
+
+## Playground traffic
+
+Run `bash scripts/stats.sh` for the last seven days, or pass a journal interval such as `today`. Counts show events by source, not unique people or successful posts. Share clicks include cancelled dialogs. Recognized utm_source labels take precedence over the referring site. Other referrers are grouped. No IP, user ID, session data or preset is recorded in the event message. Events respect GPC and Do Not Track. Journal retention depends on the host. CDN logs are separate.

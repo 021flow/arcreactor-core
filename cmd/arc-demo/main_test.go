@@ -76,3 +76,20 @@ func TestGithubStats(t *testing.T) {
 		}
 	}
 }
+
+func TestShareAssetsAndStats(t *testing.T) {
+	h := demo()
+	for _, tc := range []struct {
+		method, path string
+		want         int
+	}{
+		{"GET", "/social/preview.png", 200}, {"GET", "/social/classic.jpg", 200}, {"GET", "/social/no.jpg", 404},
+		{"POST", "/events/threads/gallery", 204}, {"POST", "/events/unknown/view", 400}, {"POST", "/events/github/token", 400},
+	} {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(tc.method, tc.path, nil))
+		if w.Code != tc.want {
+			t.Errorf("%s: %d", tc.path, w.Code)
+		}
+	}
+}

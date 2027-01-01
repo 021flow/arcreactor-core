@@ -15,7 +15,7 @@ func recordEvent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !member(source, "direct github instagram threads x facebook linkedin geeknews other") ||
-		!member(event, "view customize gallery share open-preset copy-code download github") || !emptyEvent(r) {
+		!member(event, "view customize gallery share open-preset copy-code download github profile-copy profile-github") || !emptyEvent(r) {
 		http.Error(w, "Invalid event", 400)
 		return
 	}

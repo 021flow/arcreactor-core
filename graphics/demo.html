@@ -132,9 +132,14 @@ footer .legal a{text-decoration:underline}
 }
 #gaNotice{position:fixed;z-index:100;bottom:12px;right:12px;width:min(350px,calc(100% - 24px));padding:16px;background:#0b1923;color:#eefaff;border:1px solid #386075;border-radius:12px;box-sizing:border-box;font-size:14px}
 #gaNotice span{display:block;margin-bottom:10px}
+#profiles{margin:36px 0 0;border-top:1px solid var(--border);padding-top:24px}
+#loops{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+#loops button{flex:1 1 135px;max-width:205px;background:#0d1117;padding:12px 4px;color:var(--accent)}
+#loops img{display:block;width:min(100%,160px);height:auto;margin:0 auto 12px}
+#profileCode{width:100%;background:#101c26;color:white}
 </style></head>
 <body id="top">
-<header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a id="introNav" href="#intro">▶ Watch 15s</a><a href="#gallery">Gallery</a><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
+<header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a id="introNav" href="#intro">▶ Watch 15s</a><a href="#profiles">Profile GIFs</a><a href="#gallery">Gallery</a><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
 <a class="github" id="github" href="https://github.com/021flow/arcreactor-core" target="_blank" rel="noopener noreferrer">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.5 7.2 1-5.2 5 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2-5.2-5 7.2-1Z"/></svg>
 GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidden>Private</span></a></div></header>
@@ -204,6 +209,15 @@ GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidd
 <button data-example="delta"><img loading="lazy" src="./social/delta.jpg" alt=""><strong>Build monitor</strong><span>Success · Starlight ↗</span></button>
 </div>
 <p>Try a preset in the playground, then copy the HTML for your project.</p>
+<div id="profiles">
+<small>GITHUB PROFILE</small>
+<h2>Put a reactor in your README</h2>
+<p>Choose a loop and paste the Markdown into GitHub. These three GIFs link to the source project and work without JavaScript.</p>
+<div id="loops"><button data-loop="classic"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./social/classic.jpg"><img loading="lazy" width="160" height="160" src="./social/classic.gif" alt="Classic reactor"></picture>Copy Classic Markdown</button><button data-loop="hex"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./social/hex.jpg"><img loading="lazy" width="160" height="160" src="./social/hex.gif" alt="Hex reactor"></picture>Copy Hex Markdown</button><button data-loop="delta"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./social/delta.jpg"><img loading="lazy" width="160" height="160" src="./social/delta.gif" alt="Delta reactor"></picture>Copy Delta Markdown</button></div>
+<textarea id="profileCode" readonly hidden aria-label="GitHub Markdown"></textarea>
+<output id="profileResult" role="status"></output>
+<a id="profileStar" href="https://github.com/021flow/arcreactor-core" target="_blank" rel="noopener">☆ Star on GitHub to save these designs</a>
+</div>
 </section>
 <section id="install" aria-labelledby="install-title">
   <div class="row"><small>GET STARTED</small><a href="#top">Back to preview ↑</a></div>
@@ -611,6 +625,24 @@ for(const btn of document.querySelectorAll('[data-network]'))btn.onclick=async()
   if(network==='x')target.searchParams.set('text','Try my ARC REACTOR CORE preset');
   window.open(target.href,'_blank','noopener,noreferrer');
 };
+document.querySelector('#profileStar').onclick=()=>countEvent('profile-github');
+for(const button of document.querySelectorAll('[data-loop]')){
+  button.onclick=async()=>{
+    const field=document.querySelector('#profileCode');
+    const result=document.querySelector('#profileResult');
+    field.value='[![Arc Reactor](https://raw.githubusercontent.com/021flow/arcreactor-core/main/graphics/social/'+button.dataset.loop+'.gif)]('+repo.href+')';
+    field.hidden=true;
+    try{
+      await navigator.clipboard.writeText(field.value);
+      result.textContent='Copied! Paste into your README.md. ';
+      countEvent('profile-copy');
+    }catch{
+      field.hidden=false;
+      field.select();
+      result.textContent='Copy the selected Markdown. ';
+    }
+  };
+}
 const scenes={
   classic:{state:'thinking',effect:'orbit',view:'-23 10'},
   hex:{state:'streaming',effect:'helix',view:'18 7'},

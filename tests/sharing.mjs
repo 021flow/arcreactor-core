@@ -15,6 +15,9 @@ try {
  await page.setViewportSize({width:375,height:850});
  await page.waitForSelector('[data-fps]');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.click("[data-loop=hex]");
+ await page.waitForFunction(()=>window.saved?.includes("/social/hex.gif"));
+ assert.match(await page.evaluate(()=>window.saved), /github.com\/021flow\/arcreactor-core\)$/);
  await page.locator('[data-example="delta"]').click();
  const el=page.locator('arc-reactor');
  assert.equal(await el.getAttribute('variant'),'delta');

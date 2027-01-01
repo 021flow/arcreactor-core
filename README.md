@@ -1,26 +1,26 @@
 # ARC REACTOR CORE
 
-[![GitHub stars](https://img.shields.io/github/stars/021flow/arcreactor-core?style=flat)](https://github.com/021flow/arcreactor-core/stargazers)
-[![MIT License](https://img.shields.io/badge/license-MIT-32b898)](LICENSE)
-[![100% AI-Coded](https://img.shields.io/badge/100%25-AI--CODED-39bcd9)](#credits-and-license)
-![Version](https://img.shields.io/badge/version-1.0.0--rc.2-608ae0)
-[![Verify](https://github.com/021flow/arcreactor-core/actions/workflows/verify.yml/badge.svg)](https://github.com/021flow/arcreactor-core/actions/workflows/verify.yml)
-![Zero runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-32b898)
-![WebGL / SVG](https://img.shields.io/badge/WebGL-SVG-53657c)
-[![Windows and macOS](https://img.shields.io/badge/preview-Windows_%2F_macOS-53657c)](desktop/README.md)
-[![Live demo](https://img.shields.io/badge/demo-live-32b898)](https://arcreactor-core.021flow.com/)
+Turn AI activity, token usage or build status into a glowing **WebGL reactor**. Paste one web component into your app, or use a looping GIF in your GitHub profile. No runtime dependencies.
+
+[![Classic reactor](graphics/social/classic.gif)](https://arcreactor-core.021flow.com/?utm_source=github#profiles) [![Hex reactor](graphics/social/hex.gif)](https://arcreactor-core.021flow.com/?utm_source=github#profiles) [![Delta reactor](graphics/social/delta.gif)](https://arcreactor-core.021flow.com/?utm_source=github#profiles)
+
+**[Try the playground](https://arcreactor-core.021flow.com/?utm_source=github) · [Copy a GitHub profile GIF](https://arcreactor-core.021flow.com/?utm_source=github#profiles) · [Paste into HTML](#paste-into-html)**
+
+## Add a reactor to your GitHub profile
+
+Paste this into your profile README. Replace `classic.gif` with `hex.gif` or `delta.gif` for the other designs. These are pre-rendered loops. Use the web component for live data.
+
+```md
+[![Arc Reactor](https://raw.githubusercontent.com/021flow/arcreactor-core/main/graphics/social/classic.gif)](https://github.com/021flow/arcreactor-core)
+```
+
+Star the repository to find the designs again. [Explore live examples](https://arcreactor-core.021flow.com/?utm_source=github#gallery) and use **Copy link** to share your lighting, camera and effects without token counts or file paths.
 
 Watch the 15-second tour in [English](https://arcreactor-core.021flow.com/?lang=en#intro) or [Korean](https://arcreactor-core.021flow.com/?lang=ko#intro).
 
 [Live playground](https://arcreactor-core.021flow.com/) · [Installation guide](https://arcreactor-core.021flow.com/#install) · [Download the ES module](https://arcreactor-core.021flow.com/v/1.0.0-rc.2/arc-reactor.js)
 
-Embed an animated, three-dimensional arc reactor in a web page. The renderer draws the metal housing, coils, reflections and luminous core with a WebGL shader. It has no runtime dependencies and falls back to a static SVG when WebGL is unavailable.
-
 ![Classic copper coils and the Tribute glass case rendered by the library](https://raw.githubusercontent.com/021flow/arcreactor-core/main/docs/reactors.png)
-
-[Explore live examples](https://arcreactor-core.021flow.com/#gallery) · [RC2 release and video](https://github.com/021flow/arcreactor-core/releases/tag/v1.0.0-rc.2)
-
-Use **Copy link** to share a preset with its camera, lighting, effects and visual options. Token counts, limits and file paths stay out of shared links.
 
 ## Rendering
 
@@ -179,6 +179,16 @@ Each instance owns its canvas, animation loop and state. Give the host a width a
 | `destroy()` | Release resources and remove the graphic |
 
 For custom placement, pass a `layout(width, height)` callback returning `{ x, y, r, tilt: [xAngle, yAngle], dim }`. The center and radius use CSS pixels from the upper left, angles use radians and full brightness is 1.
+
+[![GitHub stars](https://img.shields.io/github/stars/021flow/arcreactor-core?style=flat)](https://github.com/021flow/arcreactor-core/stargazers)
+[![MIT License](https://img.shields.io/badge/license-MIT-32b898)](LICENSE)
+[![100% AI-Coded](https://img.shields.io/badge/100%25-AI--CODED-39bcd9)](#credits-and-license)
+![Version](https://img.shields.io/badge/version-1.0.0--rc.2-608ae0)
+[![Verify](https://github.com/021flow/arcreactor-core/actions/workflows/verify.yml/badge.svg)](https://github.com/021flow/arcreactor-core/actions/workflows/verify.yml)
+![Zero runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-32b898)
+![WebGL / SVG](https://img.shields.io/badge/WebGL-SVG-53657c)
+[![Windows and macOS](https://img.shields.io/badge/preview-Windows_%2F_macOS-53657c)](desktop/README.md)
+[![Live demo](https://img.shields.io/badge/demo-live-32b898)](https://arcreactor-core.021flow.com/)
 
 ## Development
 

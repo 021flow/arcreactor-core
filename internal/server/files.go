@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/021flow/arcreactor_core/store"
+	"github.com/021flow/arcreactor-core/store"
 )
 
 func disposition(name string) string {

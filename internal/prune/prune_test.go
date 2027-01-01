@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/021flow/arcreactor_core/internal/prune"
-	"github.com/021flow/arcreactor_core/internal/wptest"
+	"github.com/021flow/arcreactor-core/internal/prune"
+	"github.com/021flow/arcreactor-core/internal/wptest"
 )
 
 const day = 24 * 60 * 60

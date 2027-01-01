@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'self'">
+<title>Arc Reactor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#d9eaff;background:#090e15;overflow:hidden;border-radius:7%;font:12px system-ui;user-select:none}
+arc-reactor{display:block;mask-image:radial-gradient(ellipse closest-side,#000 93%,transparent 106%)}
+body.case arc-reactor{mask-image:none}
+main{position:absolute;inset:0;border-radius:7%;overflow:hidden;box-shadow:inset 0 0 0 1px #a7c5da55}
+header,footer{z-index:2;position:absolute;display:flex;align-items:center;gap:3px;left:4%;width:92%;padding:4px;border-radius:8px;background:#101722ea;opacity:0;transition:opacity .18s}
+header{top:3%;-webkit-app-region:drag}footer{bottom:3%}main:hover header,main:hover footer,main:focus-within footer{opacity:1}
+span{flex:1;padding-left:6px;letter-spacing:1px}
+select,button,input{background:#1b2a38;color:inherit;min-width:0;font:inherit;border:0;border-radius:4px;padding:5px;cursor:pointer;-webkit-app-region:no-drag}
+select{flex:1}input{width:25%}output{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#b8deff}
+#visuals{font:12px/1.6 monospace}
+#visuals .toolbar,#visuals .presets{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#visuals .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0}
+#visuals .parts{margin-bottom:9px}#visuals .usage{margin-bottom:16px}#visuals button:disabled{opacity:.4;cursor:default}#visuals .toolbar strong{margin-right:auto}
+#visuals button{padding:5px 7px;text-transform:capitalize}
+#visuals summary{cursor:pointer;padding:6px 0;color:var(--accent,#aff3ff)}
+#visuals label{display:grid;grid-template-columns:72px 1fr 42px;align-items:center;gap:6px}
+#visuals input{width:100%;margin:5px 0;accent-color:var(--accent,#aff3ff);padding:0}
+#visuals output{position:static;transform:none;text-align:right}
+#visuals span{padding:0;letter-spacing:0}
+#visuals{z-index:3;position:absolute;left:5%;bottom:18%;width:90%;max-height:65%;overflow:auto;background:#101722f7;border:1px solid #3c5064;border-radius:10px;padding:9px}
+#visuals button{font-size:11px;padding:4px 2px}
+button[aria-pressed=true]{background:#23506c;color:#aff3ff;outline:1px solid #78c8ee}
+main:has(#visuals:not([hidden])) footer{opacity:1}
+arc-reactor::part(usage){right:50%;transform:translateX(50%);white-space:nowrap;bottom:4%}#visuals .usage strong{font-size:10px}
+#visuals .toolbar label{display:flex;align-items:center;gap:4px}#visuals .toolbar{flex-wrap:wrap}</style></head>
+<body><main><arc-reactor></arc-reactor><output></output>
+<header><span>⠿ ARC</span><input type="number" min="1" title="Token budget" value="100000"><button id="menu" title="Window and usage settings">☰</button><button id="quit" title="Quit">×</button></header>
+<div id="visuals" hidden></div><footer><select title="Design" id="variant"></select><select title="State" id="state"></select><button id="fx" title="Effects, view and lighting">FX</button><button id="stand" title="Stand">⌂</button><button id="pause" title="Motion">Ⅱ</button></footer>
+</main><script type="module" src="./renderer.js"></script></body></html>

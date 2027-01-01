@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/021flow/arcreactor_core/junit"
+	"github.com/021flow/arcreactor-core/junit"
 
 	_ "modernc.org/sqlite" // SQLite 드라이버
 )

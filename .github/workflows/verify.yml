@@ -1,0 +1,44 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: npm ci
+      - run: npm run verify
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: |
+          artifacts/$(cat graphics/version.txt)/arc-demo -listen 127.0.0.1:18767 &
+          trap 'kill $!' EXIT
+          bash scripts/health.sh http://127.0.0.1:18767
+          npm run browser
+          node tests/examples.mjs
+          node tests/keyboard.mjs
+          node tests/file-watch.mjs
+          node tests/lifecycle.mjs
+          ENGINE=firefox npm run browser
+          ENGINE=webkit npm run browser
+  desktop:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm start -- --smoke-test

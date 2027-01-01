@@ -309,9 +309,9 @@ steps:
       blocks: [
         {
           list: [
-            '[Workflow guide](https://github.com/021flow/arcreactor_core/blob/main/docs/workflows.md): every `arc` option, reusable workflows, retention and size limits (Korean)',
+            '[Workflow guide](https://github.com/021flow/arcreactor-core/blob/main/docs/workflows.md): every `arc` option, reusable workflows, retention and size limits (Korean)',
             '[Full workflow syntax](https://woodpecker-ci.org/docs/usage/workflow-syntax): the official documentation of Woodpecker CI, which this is built on',
-            '[Server design and operations](https://github.com/021flow/arcreactor_core/blob/main/docs/hub.md): for whoever runs this server (Korean)',
+            '[Server design and operations](https://github.com/021flow/arcreactor-core/blob/main/docs/hub.md): for whoever runs this server (Korean)',
           ],
         },
       ],

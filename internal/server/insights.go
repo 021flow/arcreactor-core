@@ -6,7 +6,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/021flow/arcreactor_core/internal/wp"
+	"github.com/021flow/arcreactor-core/internal/wp"
 )
 
 func percentile(v []int64, p int) int64 {

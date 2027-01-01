@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wp"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wp"
 )
 
 var (

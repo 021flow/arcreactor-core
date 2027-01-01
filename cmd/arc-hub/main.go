@@ -19,13 +19,13 @@ import (
 	"time"
 	_ "time/tzdata" // 최소 이미지에는 시간대 자료가 없다
 
-	"github.com/021flow/arcreactor_core/ext"
-	"github.com/021flow/arcreactor_core/internal/ingest"
-	"github.com/021flow/arcreactor_core/internal/prune"
-	"github.com/021flow/arcreactor_core/internal/runner"
-	"github.com/021flow/arcreactor_core/internal/server"
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wp"
+	"github.com/021flow/arcreactor-core/ext"
+	"github.com/021flow/arcreactor-core/internal/ingest"
+	"github.com/021flow/arcreactor-core/internal/prune"
+	"github.com/021flow/arcreactor-core/internal/runner"
+	"github.com/021flow/arcreactor-core/internal/server"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wp"
 )
 
 var version = "dev"

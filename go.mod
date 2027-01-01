@@ -1,4 +1,4 @@
-module github.com/021flow/arcreactor_core
+module github.com/021flow/arcreactor-core
 
 go 1.27
 

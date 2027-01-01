@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/021flow/arcreactor_core/internal/wp"
-	"github.com/021flow/arcreactor_core/internal/wptest"
+	"github.com/021flow/arcreactor-core/internal/wp"
+	"github.com/021flow/arcreactor-core/internal/wptest"
 )
 
 func numbers(t *testing.T, db *wp.DB, f wp.Filter) []int64 {

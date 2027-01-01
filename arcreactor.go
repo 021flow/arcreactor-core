@@ -3,7 +3,7 @@ package arcreactor
 
 import (
 	"embed"
-	"github.com/021flow/arcreactor_core/ext"
+	"github.com/021flow/arcreactor-core/ext"
 )
 
 //go:embed workflows/*.yaml

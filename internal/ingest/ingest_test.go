@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wptest"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wptest"
 )
 
 func match(failed bool, log string) []store.Annotation {

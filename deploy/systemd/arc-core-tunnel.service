@@ -1,0 +1,13 @@
+[Unit]
+Description=Arcreactor Core Cloudflare Tunnel
+Wants=arc-core-demo.service
+After=arc-core-demo.service
+
+[Service]
+ExecStart=%h/.local/bin/arc-cloudflared tunnel --config %h/.cloudflared/arc-core.yml --no-autoupdate --protocol http2 run
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

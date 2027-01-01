@@ -2,8 +2,8 @@ package arcreactor_test
 
 import (
 	"fmt"
-	arc "github.com/021flow/arcreactor_core"
-	"github.com/021flow/arcreactor_core/ext"
+	arc "github.com/021flow/arcreactor-core"
+	"github.com/021flow/arcreactor-core/ext"
 	"strings"
 	"testing"
 )

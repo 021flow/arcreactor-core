@@ -14,9 +14,9 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/021flow/arcreactor_core/ext"
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wptest"
+	"github.com/021flow/arcreactor-core/ext"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wptest"
 )
 
 type env struct {

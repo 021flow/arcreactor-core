@@ -1,0 +1,17 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arc Reactor Core examples</title>
+<body style="background:#090e13;color:white">
+<a style="color:cyan" href="?react">React</a>
+<a style="color:cyan" href="?vue">Vue</a>
+<a style="color:cyan" href="?html">HTML</a>
+<div id="app"></div>
+<script type="module">
+if(location.search==='?react') await import('./dist/react.js');
+else if(location.search==='?vue') await import('./dist/vue.js');
+else {
+  const {defineReactor}=await import('../../graphics/arc-reactor.js');
+  defineReactor();
+  document.getElementById('app').innerHTML='<arc-reactor style="width:min(100%,360px)" variant="classic"></arc-reactor>';
+}
+</script>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc Reactor Core · Interactive preview</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#8cdcff;--border:#28323b}
+body{margin:0;background:#090e13;color:#e9eff5;font:15px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1220px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid var(--border)}
+.brand,small,footer,button,a,code{font:12px/1.6 ui-monospace,monospace}
+.brand,small{letter-spacing:1.7px;font-weight:600}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:24px;height:24px;border:3px dashed var(--accent);border-radius:50%;background:radial-gradient(white 16%,var(--accent) 22%,transparent 60%)}
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:5%;align-items:center;padding:5vh 0}
+figure{margin:0;position:relative;overflow:hidden;background:#050608;border:1px solid var(--border);border-radius:18px}
+figure small,figcaption{position:absolute;left:20px;color:#a5b8c7;pointer-events:none;font:11px monospace;letter-spacing:1px}
+figure small{top:10px}figcaption{bottom:10px}
+section{min-width:0}
+h1{font-size:clamp(36px,4.3vw,66px);line-height:1;letter-spacing:-.06em;margin:15px 0}
+p,footer{color:#9daebc}p{max-width:42ch;margin:18px 0 28px}
+small,a{color:var(--accent)}
+a{text-decoration:none}a:hover{text-decoration:underline}
+button{cursor:pointer;background:#111a22;border:1px solid var(--border);padding:10px 12px;border-radius:7px;color:#d3dee6}
+button:hover,button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#17232e}
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0 18px}
+.designs button{padding:8px 0;display:grid;justify-items:center;gap:4px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 26px}
+nav button{padding:9px 0;font-size:clamp(10px,1vw,12px)}
+select{color:inherit;background:#111a22;border:1px solid var(--border);border-radius:7px;padding:6px}
+@media(max-width:480px){nav{grid-template-columns:repeat(3,1fr)}}
+pre{margin:10px 0 16px;padding:17px;background:#05090d;border:1px solid var(--border);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c7d8e5}
+.row button{padding:4px 10px}
+footer{padding:20px 0;border-top:1px solid var(--border);flex-wrap:wrap}
+@media(max-width:850px){main{grid-template-columns:100%;gap:26px;padding:22px 0}figure{width:min(100%,490px);margin:auto}header{padding:16px 0}.brand{letter-spacing:1px}code{font-size:11px}}
+.meter{padding:14px 0;border-block:1px solid var(--border);margin-bottom:18px}
+input{accent-color:var(--accent)}
+input[type=range]{width:100%;margin:12px 0}
+input[type=number]{width:110px;background:#111a22;border:1px solid var(--border);border-radius:5px;color:inherit;padding:5px}
+label,.meter,output{font:12px/1.5 monospace}
+#source{color:#abbcd1;margin:7px 0 0}
+arc-reactor::part(usage){bottom:10px;font-size:11px}
+@media(min-width:851px){figure{position:sticky;top:22px;align-self:start}main{padding-top:26px}h1{font-size:clamp(32px,3.5vw,50px)}}
+@media(max-width:850px){figure small,figcaption,arc-reactor::part(usage){font-size:10px}main{gap:14px}h1{font-size:28px}p{margin:8px 0 12px}}
+#visuals{font:12px/1.6 monospace}
+#visuals .toolbar,#visuals .presets{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#visuals .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0}
+#visuals .parts{margin-bottom:9px}#visuals .usage{margin-bottom:16px}#visuals button:disabled{opacity:.4;cursor:default}#visuals .toolbar strong{margin-right:auto}
+#visuals button{padding:5px 7px;text-transform:capitalize}
+#visuals summary{cursor:pointer;padding:6px 0;color:var(--accent,#aff3ff)}
+#visuals label{display:grid;grid-template-columns:72px 1fr 42px;align-items:center;gap:6px}
+#visuals .toolbar label{display:flex;gap:6px}#visuals .toolbar,.row{flex-wrap:wrap}#visuals .toolbar:has(select){margin:12px 0}
+#visuals input{width:100%;margin:5px 0;accent-color:var(--accent,#aff3ff);padding:0}
+#visuals output{position:static;transform:none;text-align:right}
+#visuals span{padding:0;letter-spacing:0}
+#install{width:min(1220px,92%);margin:auto;border-top:1px solid var(--border);padding:42px 0 58px;scroll-margin-top:10px}
+#install h2{font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-.045em;margin:14px 0}
+#install p{max-width:76ch;margin:8px 0 15px}
+#install b,#install p code{color:#dae8f6}
+#install article{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.25fr);column-gap:6%;padding:30px 0 18px;border-top:1px solid var(--border)}
+#install article:first-of-type{margin-top:32px}
+#install h3{font-size:21px;letter-spacing:-.03em;margin:4px 0 12px}
+#install article>:not(h3){grid-column:2}
+#install pre{position:relative;padding:44px 18px 18px;line-height:1.4}
+#install pre button{position:absolute;right:10px;top:8px;padding:3px 10px}
+@media(max-width:760px){#install article{display:block}#install{padding:26px 0}#install h3{font-size:19px}}
+@media(max-width:490px){header{flex-wrap:wrap;gap:9px}.brand{font-size:11px;gap:6px}.mark{width:18px;height:18px}header a{font-size:11px}header .row{gap:9px}}
+.github{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #40515f;border-radius:8px;background:#111a22;color:#e9eff5;white-space:nowrap}
+.github:hover,.github:focus-visible{border-color:var(--accent);text-decoration:none}
+.github svg{color:#ffd17b}
+#stars{border-left:1px solid #40515f;padding-left:9px;color:var(--accent);font-weight:bold}
+#access{color:#b3c2cc;font-size:11px}
+footer .byline{display:grid;gap:5px}
+footer strong{color:#f4f8fc;font-size:14px}
+footer .tech{display:grid;gap:5px;text-align:right}
+footer .credits{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding-top:16px;border-top:1px solid var(--border)}
+.credits b,.credits a{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1px;padding:4px 8px;border-radius:5px}
+.credits b{color:#aff3ff;background:#112830}
+.credits a{color:#9aebc9;border:1px solid #285347}
+footer .legal{width:100%;line-height:1.7;overflow-wrap:anywhere}
+footer .legal a{text-decoration:underline}
+@media(max-width:760px){header{flex-wrap:wrap}footer .tech{text-align:left}.github{gap:6px;padding:5px 7px}}
+</style></head>
+<body id="top">
+<header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
+<a class="github" id="github" href="https://github.com/021flow/arcreactor-core" target="_blank" rel="noopener noreferrer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.5 7.2 1-5.2 5 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2-5.2-5 7.2-1Z"/></svg>
+GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidden>Private</span></a></div></header>
+<main>
+<figure>
+<arc-reactor no-gauge effect="crackle" variant="tribute" state="default" aria-label="Arc reactor preview" role="img"></arc-reactor>
+<small>DRAG TO ROTATE</small><figcaption>DEFAULT</figcaption>
+</figure>
+<section>
+<small>WEB COMPONENT</small>
+<h1>Arc Reactor Core</h1>
+<p>Drop a glowing reactor into any web app. Drag to rotate, combine effects and adjust the light. Copy the snippet to reuse your settings.</p>
+<div class="row"><small>DESIGN</small><label><input id="stand" type="checkbox" checked> Display stand</label></div>
+<div class="designs" role="group" aria-label="Design"></div>
+<div class="row"><small>STATE</small><button id="motion" aria-pressed="false">Static</button></div>
+<nav aria-label="Reactor state">
+<button aria-pressed="true">Default</button><button aria-pressed="false">Pending</button><button aria-pressed="false">Success</button><button aria-pressed="false">Error</button>
+<button>Idle</button><button>Thinking</button><button>Streaming</button><button>Warning</button><button>Charging</button><button>Offline</button>
+</nav>
+<div id="visuals"></div>
+<div class="meter">
+<div class="row"><small>TOKEN DATA</small><output id="count"></output></div>
+<input type="range" aria-label="Sample tokens" id="tokens" min="0" max="100000" value="62500">
+<div class="row"><label>Budget <input type="number" id="limit" min="1" value="100000"></label>
+<button id="load">Open usage file</button><input type="file" id="file" accept=".json,.jsonl" hidden></div>
+<button id="watch" hidden>Follow local file</button>
+<div id="source" role="status">Sample data · Enable Gauge or Percentage above. Usage files stay in your browser.</div>
+</div>
+<div class="row"><button id="savePreset">Export preset</button><button id="loadPreset">Import preset</button><input hidden type="file" accept=".json" id="presetFile"></div>
+<small role="status" id="presetStatus"></small>
+<div class="row"><small>HTML</small><label><input type="checkbox" id="local"> Local file</label><button id="copy">Copy code</button></div>
+<pre><code></code></pre>
+<a download href="./v/1.0.0-rc.2/arc-reactor.js">Download arc-reactor.js ↓</a>
+</section>
+</main>
+<section id="install" aria-labelledby="install-title">
+  <div class="row"><small>GET STARTED</small><a href="#top">Back to preview ↑</a></div>
+  <h2 id="install-title">Installation</h2>
+  <p>Use the hosted module for a quick start, keep a local copy for offline use, or run the floating desktop widget.</p>
+  <article>
+    <h3>Hosted HTML</h3>
+    <p>Paste this into a page served over HTTP or HTTPS. For the exact design above, use <b>Copy code</b> in the preview.</p>
+    <pre><code>&lt;script type="module"&gt;
+  import { defineReactor } from 'https://arcreactor-core.021flow.com/v/1.0.0-rc.2/arc-reactor.js';
+  defineReactor();
+&lt;/script&gt;
+
+&lt;arc-reactor variant="tribute" style="width:min(100%, 420px)"&gt;&lt;/arc-reactor&gt;</code></pre>
+  </article>
+  <article>
+    <h3>Self-hosted JavaScript</h3>
+    <p><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download arc-reactor.js ↓</a> and save it beside your HTML file. Replace the hosted import with the local path below. Use a local web server to load ES modules.</p>
+    <pre><code>&lt;script type="module"&gt;
+  import { defineReactor } from './arc-reactor.js';
+  defineReactor();
+&lt;/script&gt;
+&lt;arc-reactor variant="classic" stand&gt;&lt;/arc-reactor&gt;</code></pre>
+  </article>
+  <article>
+    <h3>npm &amp; TypeScript</h3>
+    <p>Run this from your app and replace the path with your local checkout. The package includes TypeScript declarations.</p>
+    <pre><code>npm install /path/to/arcreactor-core</code></pre>
+    <p>For a local package archive, run <code>npm pack</code> in the checkout and install the resulting file from your app.</p>
+    <pre><code>npm install /path/to/021flow-arcreactor-core-1.0.0-rc.2.tgz</code></pre>
+    <p>Mount the renderer in an existing container with a width and height. Call <code>destroy()</code> when the component unmounts.</p>
+    <pre><code>import { createReactor } from '@021flow/arcreactor-core';
+
+const host = document.querySelector('#preview');
+host.style.cssText = 'width:100%;height:320px';
+const core = createReactor(host, {
+  variant: 'tribute',
+  hideParts: ['glass', 'edges']
+});
+core.setEffect(['crackle', 'orbit']);
+core.setView([25, 10]);
+core.setLight([0.6, 0.3, 1.8]);</code></pre>
+  </article>
+  <article>
+    <h3>Windows &amp; macOS</h3>
+    <p><b>Windows x64</b> — Extract the entire desktop ZIP. Keep the DLLs and resources with <code>Arc Reactor.exe</code> and open it. The preview has no publisher signature.</p>
+    <p><b>macOS</b> — Choose arm64 for Apple Silicon or x64 for Intel. Extract the ZIP and move <code>Arc Reactor.app</code> to Applications. The preview has no Developer ID signature or Apple notarization and may be blocked by Gatekeeper.</p>
+    <p>To run the widget from a checkout, use Node.js 24 and start in the repository root.</p>
+    <pre><code>cd desktop
+npm ci
+npm start</code></pre>
+    <p>Run <code>npm run build</code> in the desktop directory to package the apps under <code>out/</code>. Open <b>FX</b> in the widget to change display parts, lighting and effects.</p>
+  </article>
+  <article>
+    <h3>Run the playground locally</h3>
+    <p>Use Node.js 24 for the tests and Go 1.27 or later for the demo server. From the repository root, run the commands below and open <a href="http://127.0.0.1:18761/">127.0.0.1:18761</a>.</p>
+    <pre><code>npm test
+go run ./cmd/arc-demo</code></pre>
+  </article>
+</section>
+<footer>
+<div class="byline"><div>Created &amp; directed by <a href="https://github.com/WayneRyu021"><strong>Wayne Ryu</strong></a> · <a href="https://github.com/021flow">021flow</a></div>
+<a id="contact" href="https://github.com/WayneRyu021">Contact Wayne Ryu</a></div>
+<div class="tech"><span>ARC REACTOR CORE · 1.0.0-rc.2</span><span>WebGL / SVG fallback · Zero runtime dependencies</span></div>
+<div class="credits"><b>100% AI-CODED</b><a href="https://github.com/021flow/arcreactor-core/blob/main/LICENSE">MIT LICENSE ↗</a><span>Original graphics code · Human-directed. AI-generated.</span></div>
+<div class="legal">© 2027 Wayne Ryu · 021flow · <a href="https://github.com/021flow/arcreactor-core/blob/main/NOTICE.md">License scope &amp; credits</a><br>
+Independent fan project. Not affiliated with Marvel Studios or Disney. Third-party rights in the Tribute design and lettering are excluded.</div>
+</footer>
+<script type="module">
+import { mountControls } from './controls.js?v=1.0.0-rc.2';
+import { defineReactor, reactorIcon, readUsage, effects, applyPreset, exportPreset } from './v/1.0.0-rc.2/arc-reactor.js';
+defineReactor();
+const contact = document.querySelector("#contact");
+contact.textContent = ["wayne.ryu","021flow.com"].join("@");
+contact.href = "mailto:" + contact.textContent;
+const repo = document.querySelector('#github');
+async function refreshStars() {
+  try {
+    const response = await fetch('./github.json');
+    if (!response.ok) throw new Error();
+    const info = await response.json();
+    if (!Number.isSafeInteger(info.stars) || info.stars < 0 || typeof info.private !== 'boolean') throw new Error();
+    document.querySelector('#stars').textContent = info.stars.toLocaleString('en-US');
+    document.querySelector('#access').hidden = !info.private;
+    repo.title = info.private ? 'Private repository · GitHub access required' : 'Open GitHub to star this project';
+  } catch { repo.title = 'Open GitHub · Star count unavailable'; }
+}
+refreshStars();
+setInterval(() => { if (!document.hidden) refreshStars(); },600000);
+const core = document.querySelector('arc-reactor');
+const code = document.querySelector('main pre code');
+const motion = document.querySelector('#motion');
+const copy = document.querySelector('#copy');
+const local = document.querySelector('#local');
+local.onchange = update;
+const stand = document.querySelector('#stand');
+const tokens = document.querySelector('#tokens');
+const limit = document.querySelector('#limit');
+const source = document.querySelector('#source');
+const file = document.querySelector('#file');
+let used = Number(tokens.value);
+let budget = Number(limit.value);
+stand.onchange = update;
+tokens.oninput = () => {
+  stopWatching();
+  used = Number(tokens.value);
+  source.textContent = 'Sample data · Move the slider to simulate usage.';
+  update();
+};
+limit.oninput = () => {
+  if (!limit.validity.valid || !Number.isSafeInteger(limit.valueAsNumber)) return;
+  budget = limit.valueAsNumber;
+  tokens.max = String(budget);
+  tokens.value = String(used);
+  update();
+};
+document.querySelector('#load').onclick = () => file.click();
+const watch = document.querySelector('#watch');
+watch.hidden = !window.showOpenFilePicker;
+let generation = 0;
+let timer;
+function stopWatching() {
+  generation++;
+  clearTimeout(timer);
+  watch.textContent = 'Follow local file';
+  watch.setAttribute('aria-pressed', 'false');
+}
+async function readCount(selected) {
+    if (selected.size > 4194304 && !/\.jsonl$/i.test(selected.name)) throw new RangeError();
+    const text = await selected.slice(-4194304).text();
+    return readUsage(text, /\.jsonl$/i.test(selected.name));
+}
+async function loadUsage(getFile, live) {
+  stopWatching();
+  const current = generation;
+  used = null;
+  update();
+  source.textContent = 'Reading local usage…';
+  let previous;
+  if (live) { watch.textContent = 'Stop following'; watch.setAttribute('aria-pressed', 'true'); }
+  async function tick() {
+    try {
+      const selected = await getFile();
+      if (current !== generation) return;
+      if (!previous || selected.size !== previous.size || selected.lastModified !== previous.lastModified) {
+        const count = await readCount(selected);
+        if (current !== generation) return;
+        previous = selected;
+        used = count;
+        tokens.value = String(used);
+        source.textContent = (live ? 'Following every 3s' : 'Local snapshot') +
+          ' · Updated ' + new Date().toLocaleTimeString() +
+          ' · Enabled token overlays include counts in copied HTML.';
+        update();
+      }
+    } catch {
+      if (current !== generation) return;
+      previous = undefined;
+      used = null;
+      update();
+      source.textContent = live ? 'Usage unavailable · Retrying in 3s.' : 'Usage unavailable · Select a valid JSON or JSONL file.';
+      if (live) timer = setTimeout(tick, 3000);
+      return;
+    }
+    if (live) timer = setTimeout(tick, 3000);
+  }
+  await tick();
+}
+file.onchange = () => {
+  const selected = file.files[0];
+  file.value = '';
+  if (selected) loadUsage(() => selected, false);
+};
+watch.onclick = async () => {
+  if (watch.getAttribute('aria-pressed') === 'true') {
+    stopWatching();
+    used = null;
+    update();
+    source.textContent = 'Disconnected · Usage cleared.';
+    return;
+  }
+  try {
+    const [handle] = await window.showOpenFilePicker({
+      types: [{description:'Usage data', accept:{'application/json':['.json','.jsonl']}}]
+    });
+    loadUsage(() => handle.getFile(), true);
+  } catch (error) {
+    if (error.name !== 'AbortError') source.textContent = 'Live access unavailable. Use Open usage file.';
+  }
+};
+const designs = ['tribute', 'classic', 'delta', 'hex', 'halo', 'nova'];
+const choices = designs.map(name => {
+  const button = document.createElement('button');
+  const icon = new Image(32, 32);
+  icon.alt = '';
+  icon.src = 'data:image/svg+xml,' + encodeURIComponent(reactorIcon('default', name));
+  button.append(icon, name[0].toUpperCase() + name.slice(1));
+  button.onclick = () => {
+    core.setAttribute('variant', name);
+    update();
+  };
+  document.querySelector('.designs').append(button);
+  return button;
+});
+const buttons = document.querySelectorAll('nav button');
+buttons.forEach(b => b.setAttribute('aria-pressed',String(b.textContent === 'Default')));
+function update() {
+  stand.disabled = core.getAttribute('variant') === 'tribute';
+  stand.parentElement.hidden = stand.disabled;
+  core.toggleAttribute('stand', stand.checked && !stand.disabled);
+  core.setUsage(used, budget);
+  const gauge = !core.hasAttribute('no-gauge');
+  const percentage = core.hasAttribute('show-usage');
+  core.setAttribute('aria-label', [core.getAttribute('variant') || 'classic',core.getAttribute('state') || 'default','reactor'].join(' '));
+  document.querySelector('#count').textContent = used == null ? 'Unavailable' : used.toLocaleString('en-US') + ' / ' + budget.toLocaleString('en-US');
+  const state = core.getAttribute('state') || 'default';
+  const variant = core.getAttribute('variant') ?? 'classic';
+  choices.forEach((b,i) => b.setAttribute('aria-pressed', String(designs[i] === variant)));
+  const accent = {tribute:'#aff3ff',classic:'#8cdcff', delta:'#44f4f2', hex:'#b18aff', halo:'#ffbd58', nova:'#ff69ae'};
+  document.documentElement.style.setProperty('--accent', {idle:'#799bbb',thinking:'#bd97ff',streaming:'#47fafa',warning:'#ffb34d',charging:'#bcff57',offline:'#707883',default:accent[variant], pending:'#a2eaff',success:'#6fe9ba',error:'#ff8874'}[state]);
+  const still = core.hasAttribute('static');
+  motion.setAttribute('aria-pressed', String(still));
+  document.querySelector('figcaption').textContent = (variant + ' / ' + state).toUpperCase();
+  code.textContent = [
+    '<script type="module">',
+    "  import { defineReactor }",
+    "    from '" + (local.checked ? "./arc-reactor.js" : new URL('./v/1.0.0-rc.2/arc-reactor.js', location.href).href) + "';",
+    "  defineReactor();",
+    '<\/script>',
+    '<arc-reactor variant="' + variant + '"',
+    ...['fps','quality','effect','view','light','hide-parts'].filter(key => core.hasAttribute(key)).map(key => '  ' + key + '="' + core.getAttribute(key) + '"'),
+    ...(core.hasAttribute('transparent') ? ['  transparent'] : []),
+    ...(core.hasAttribute('stand') ? ['  stand'] : []),
+    ...(percentage ? ['  show-usage' + (gauge ? '' : ' no-gauge')] : []),
+    ...(used != null && (gauge || percentage) ? ['  tokens="' + used + '" limit="' + budget + '"'] : []),
+    '  state="' + state + '"' + (still ? ' static' : ''),
+    '  style="width:min(100%, 420px)">',
+    '</arc-reactor>'
+  ].join('\n');
+}
+buttons.forEach((button) => button.onclick = () => {
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  core.setAttribute('state', button.textContent.toLowerCase());
+
+  update();
+});
+motion.onclick = () => { core.toggleAttribute('static'); update(); };
+function copyButton(button, block) {
+  const label = button.textContent;
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(block.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(block);
+      button.textContent = 'Selected';
+    }
+    setTimeout(() => button.textContent = label, 1600);
+  };
+}
+copyButton(copy, code);
+for (const block of document.querySelectorAll('#install pre code')) {
+  const button = document.createElement('button');
+  button.textContent = 'Copy';
+  button.setAttribute('aria-label', 'Copy ' + block.closest('article').querySelector('h3').textContent + ' example');
+  block.before(button);
+  copyButton(button, block);
+}
+const refreshPanel = mountControls(document.querySelector('#visuals'),core,effects,update);
+const presetFile = document.querySelector('#presetFile');
+const status = document.querySelector('#presetStatus');
+document.querySelector('#savePreset').onclick = () => {
+  const link = document.createElement('a');
+  link.download = 'arcreactor-core.json';
+  link.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(exportPreset(core),null,2));
+  link.click();
+};
+document.querySelector('#loadPreset').onclick = () => presetFile.click();
+presetFile.onchange = async () => {
+  const file = presetFile.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 8192) throw new Error();
+    applyPreset(core, JSON.parse(await file.text()));
+    stand.checked = core.hasAttribute('stand');
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b.textContent.toLowerCase() === (core.getAttribute('state') || 'default'))));
+    refreshPanel();
+    status.textContent = 'Preset applied';
+  } catch { status.textContent = 'Cannot load this preset'; }
+  presetFile.value = '';
+};
+</script>
+</body></html>

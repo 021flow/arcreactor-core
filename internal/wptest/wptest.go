@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/021flow/arcreactor_core/internal/wp"
+	"github.com/021flow/arcreactor-core/internal/wp"
 )
 
 const schema = "CREATE TABLE `agents` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `created` INTEGER NULL, `updated` INTEGER NULL, `name` TEXT NULL, `owner_id` INTEGER NULL, `token` TEXT NULL, `token_hash` TEXT NULL, `last_contact` INTEGER NULL, `last_work` INTEGER NULL, `platform` TEXT NULL, `backend` TEXT NULL, `capacity` INTEGER NULL, `version` TEXT NULL, `no_schedule` INTEGER NULL, `custom_labels` TEXT NULL, `org_id` INTEGER NULL, `filters` TEXT NULL);" +

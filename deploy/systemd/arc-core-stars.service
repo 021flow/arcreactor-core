@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Arc Reactor Core GitHub metadata
+
+[Service]
+Type=oneshot
+TimeoutStartSec=30
+UMask=0077
+CacheDirectory=arc-core
+WorkingDirectory=%h/.cache/arc-core
+ExecStart=/bin/sh -ec '/usr/bin/gh api repos/021flow/arcreactor-core --jq "{stars: .stargazers_count, private: .private}" > github.tmp && mv github.tmp github.json'
+NoNewPrivileges=yes

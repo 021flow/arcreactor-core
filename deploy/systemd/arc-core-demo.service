@@ -1,0 +1,11 @@
+[Unit]
+Description=Arc Reactor Core graphics playground
+
+[Service]
+ExecStart=%h/.local/bin/arc-core-demo -listen 127.0.0.1:18761 -github-cache %h/.cache/arc-core/github.json
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

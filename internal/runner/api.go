@@ -15,9 +15,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/021flow/arcreactor_core/junit"
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wp"
+	"github.com/021flow/arcreactor-core/junit"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wp"
 )
 
 // Limits 는 한 번에 받는 크기와 보관 기간이다.

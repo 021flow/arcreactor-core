@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wp"
-	"github.com/021flow/arcreactor_core/internal/wptest"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wp"
+	"github.com/021flow/arcreactor-core/internal/wptest"
 )
 
 // steps 는 컨테이너 ID 대신 단계 UUID 를 바로 받는다.

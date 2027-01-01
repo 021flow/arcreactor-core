@@ -18,9 +18,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/021flow/arcreactor_core/ext"
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wp"
+	"github.com/021flow/arcreactor-core/ext"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wp"
 )
 
 type Server struct {

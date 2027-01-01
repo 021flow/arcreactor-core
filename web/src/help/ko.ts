@@ -310,9 +310,9 @@ steps:
       blocks: [
         {
           list: [
-            '[워크플로 작성 안내](https://github.com/021flow/arcreactor_core/blob/main/docs/workflows.md): `arc` 명령의 모든 옵션, 재사용 워크플로, 보관 기간과 크기 제한',
+            '[워크플로 작성 안내](https://github.com/021flow/arcreactor-core/blob/main/docs/workflows.md): `arc` 명령의 모든 옵션, 재사용 워크플로, 보관 기간과 크기 제한',
             '[워크플로 문법 전체](https://woodpecker-ci.org/docs/usage/workflow-syntax): 바탕이 되는 Woodpecker CI 의 공식 문서(영어)',
-            '[서버 구조와 운영](https://github.com/021flow/arcreactor_core/blob/main/docs/hub.md): 관리하는 사람을 위한 문서',
+            '[서버 구조와 운영](https://github.com/021flow/arcreactor-core/blob/main/docs/hub.md): 관리하는 사람을 위한 문서',
           ],
         },
       ],

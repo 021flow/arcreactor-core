@@ -1,0 +1,39 @@
+{
+  "name": "@021flow/arcreactor-core",
+  "version": "1.0.0-rc.2",
+  "description": "Embeddable WebGL arc reactor with an SVG fallback and optional custom element",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./graphics/arc-reactor.d.ts",
+      "default": "./graphics/arc-reactor.js"
+    }
+  },
+  "files": [
+    "graphics/arc-reactor.js",
+    "graphics/arc-reactor.d.ts",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node graphics/arc-reactor.test.js",
+    "examples": "esbuild examples/browser/react.jsx examples/browser/vue.js --bundle --format=esm --outdir=examples/browser/dist",
+    "browser": "node tests/browser.mjs",
+    "performance": "node tests/performance.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vue": "^3.5.49"
+  },
+  "author": "Wayne Ryu <wayne.ryu@021flow.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/021flow/arcreactor-core.git"
+  },
+  "homepage": "https://arcreactor-core.021flow.com/"
+}

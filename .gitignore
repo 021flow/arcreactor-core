@@ -5,3 +5,15 @@
 /arc
 /arc-hub
 /data/
+
+/desktop/node_modules/
+/desktop/out/
+/desktop/arc-reactor.js
+/desktop/controls.js
+/node_modules/
+/desktop/arc-reactor.mjs
+/examples/browser/dist/
+/artifacts/
+
+/desktop/LICENSE-ARC-REACTOR
+/desktop/NOTICE.md

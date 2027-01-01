@@ -5,3 +5,9 @@ web/dist
 data
 *.key
 *.pem
+desktop/out
+desktop/node_modules
+node_modules
+artifacts
+tests/baseline
+.starkryu

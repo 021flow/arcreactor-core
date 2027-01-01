@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/021flow/arcreactor_core/ext"
-	"github.com/021flow/arcreactor_core/store"
-	"github.com/021flow/arcreactor_core/internal/wp"
+	"github.com/021flow/arcreactor-core/ext"
+	"github.com/021flow/arcreactor-core/store"
+	"github.com/021flow/arcreactor-core/internal/wp"
 )
 
 // scope 는 저장소 하나에 대한 요청이다.

@@ -1,0 +1,3 @@
+uses: arc/github-node
+with:
+  node: "22"

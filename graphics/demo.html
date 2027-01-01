@@ -130,6 +130,8 @@ footer .legal a{text-decoration:underline}
 #chapters{margin-top:0}
 .introText{display:contents}
 }
+#gaNotice{position:fixed;z-index:100;bottom:12px;right:12px;width:min(350px,calc(100% - 24px));padding:16px;background:#0b1923;color:#eefaff;border:1px solid #386075;border-radius:12px;box-sizing:border-box;font-size:14px}
+#gaNotice span{display:block;margin-bottom:10px}
 </style></head>
 <body id="top">
 <header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a id="introNav" href="#intro">▶ Watch 15s</a><a href="#gallery">Gallery</a><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
@@ -267,7 +269,11 @@ go run ./cmd/arc-demo</code></pre>
 <a id="contact" href="https://github.com/WayneRyu021">Contact Wayne Ryu</a></div>
 <div class="tech"><span>ARC REACTOR CORE · 1.0.0-rc.2</span><span>WebGL / SVG fallback · Zero runtime dependencies</span></div>
 <div class="credits"><b>100% AI-CODED</b><a href="https://github.com/021flow/arcreactor-core/blob/main/LICENSE">MIT LICENSE ↗</a><span>Original graphics code · Human-directed. AI-generated.</span></div>
-<div class="legal">Anonymous page and interaction counts help improve the demo. No tracking cookies.<br>© 2027 Wayne Ryu · 021flow · <a href="https://github.com/021flow/arcreactor-core/blob/main/NOTICE.md">License scope &amp; credits</a><br>
+<div class="legal">Anonymous page and interaction counts help improve the demo. <button id="gaSettings" hidden>Analytics settings</button>
+<aside id="gaNotice" hidden aria-label="Google Analytics">
+  <span>Allow Google Analytics cookies to measure visits, video plays and demo interactions?</span>
+  <button id="gaYes">Allow</button> <button id="gaNo">Decline</button>
+</aside><br>© 2027 Wayne Ryu · 021flow · <a href="https://github.com/021flow/arcreactor-core/blob/main/NOTICE.md">License scope &amp; credits</a><br>
 Independent fan project. Not affiliated with Marvel Studios or Disney. Third-party rights in the Tribute design and lettering are excluded.</div>
 </footer>
 <script type="module">
@@ -502,8 +508,70 @@ const utm=new URL(location.href).searchParams.get('utm_source');
 const ref=document.referrer ? new URL(document.referrer).hostname : '';
 const sourceName=allowedSources.includes(utm) ? utm :
   allowedSources.find(site=>ref===site+'.com'||ref.endsWith('.'+site+'.com')) || (ref?'other':'direct');
+let track=()=>{};
+async function setupAnalytics(){
+  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||!location.protocol.startsWith('http'))return;
+  const response=await fetch('./analytics.json');
+  if(response.status!==200)return;
+  const id=await response.json();
+  if(!/^G-[A-Z0-9]{6,20}$/.test(id))return;
+  const notice=document.querySelector('#gaNotice');
+  const settings=document.querySelector('#gaSettings');
+  const key='arc.analytics.'+id;
+  let choice;
+  try{choice=localStorage.getItem(key);}catch{}
+  let loaded=false;
+  function enable(){
+    if(loaded)return;
+    loaded=true;
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('config',id,{cookie_domain:'none',cookie_prefix:'arc',allow_google_signals:false,
+      allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,
+      page_referrer:ref?'https://'+ref+'/':'',traffic_source_name:sourceName});
+    track=(name,params={})=>gtag('event',name,params);
+    const movie=document.querySelector('#introVideo');
+    for(const [type,name] of [['play','intro_play'],['ended','intro_complete']]){
+      movie.addEventListener(type,()=>track(name,{video_language:movie.lang}));
+    }
+    const tag=document.createElement('script');
+    tag.async=true;
+    tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.append(tag);
+  }
+  if(navigator.language.startsWith('ko')){
+    settings.textContent='분석 설정';
+    notice.querySelector('span').textContent='방문, 영상 재생, 데모 사용 현황을 파악하기 위해 Google Analytics 쿠키를 허용하시겠어요?';
+    notice.querySelector('#gaYes').textContent='허용';
+    notice.querySelector('#gaNo').textContent='거부';
+  }
+  settings.hidden=false;
+  settings.onclick=()=>{notice.hidden=false;};
+  notice.hidden=choice==='yes'||choice==='no';
+  if(choice==='yes')enable();
+  for(const [selector,value] of [['#gaYes','yes'],['#gaNo','no']]){
+    notice.querySelector(selector).onclick=()=>{
+      try{localStorage.setItem(key,value);}catch{}
+      notice.hidden=true;
+      if(value==='yes')enable();
+      else if(loaded){
+        window['ga-disable-'+id]=true;
+        track=()=>{};
+        for(const cookie of document.cookie.split(';')){
+          const name=cookie.trim().split('=')[0];
+          if(name.startsWith('arc_ga'))document.cookie=name+'=; Max-Age=0; Path=/';
+        }
+        location.reload();
+      }
+    };
+  }
+}
+setupAnalytics().catch(()=>{});
 function countEvent(action) {
   if (navigator.doNotTrack==='1'||navigator.globalPrivacyControl||!location.protocol.startsWith('http')) return;
+  if(action!=='view')track('arc_'+action.replaceAll('-','_'));
   fetch('./events/'+sourceName+'/'+action,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
 }
 countEvent('view');

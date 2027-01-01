@@ -122,3 +122,14 @@ func TestIntroRanges(t *testing.T) {
 		}
 	}
 }
+
+func TestAnalyticsConfig(t *testing.T) {
+	for id, status := range map[string]int{"": 204, "invalid": 204, "G-1234567890": 200} {
+		t.Setenv("GA4_MEASUREMENT_ID", id)
+		w := httptest.NewRecorder()
+		demo().ServeHTTP(w, httptest.NewRequest("GET", "/analytics.json", nil))
+		if w.Code != status || (status == 200 && strings.TrimSpace(w.Body.String()) != fmt.Sprintf("%q", id)) {
+			t.Fatal(id, w.Code, w.Body.String())
+		}
+	}
+}

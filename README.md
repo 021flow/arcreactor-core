@@ -184,6 +184,10 @@ For custom placement, pass a `layout(width, height)` callback returning `{ x, y,
 
 Run `npm test` with Node.js 24. To serve the playground from this checkout, run `go run ./cmd/arc-demo` with Go 1.27 and visit [localhost](http://127.0.0.1:18761/). The Go server embeds the module and demo at build time.
 
+### Optional Google Analytics 4
+
+Set `GA4_MEASUREMENT_ID` on the demo server and restart it to enable the consent prompt. Without a valid ID the Google tag stays disabled. The standalone library never loads it. The demo respects Do Not Track and Global Privacy Control. Visitors can change their choice in the footer. After opt-in, GA4 measures page views, `intro_play`, `intro_complete`, and `arc_*` interactions such as `arc_github` and `arc_copy_code`.
+
 [Deployment](deploy/systemd/README.md) · [Optional Woodpecker integration and Go tools](docs/woodpecker.md)
 
 ## Credits and license

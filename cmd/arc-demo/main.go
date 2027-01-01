@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"regexp"
 	"strings"
 	"time"
 
@@ -35,6 +36,16 @@ func githubStats(path string) http.HandlerFunc {
 func demo() http.Handler { return playground("") }
 func playground(cache string) http.Handler {
 	mux := http.NewServeMux()
+	id := os.Getenv("GA4_MEASUREMENT_ID")
+	if regexp.MustCompile("^G-[A-Z0-9]{6,20}$").MatchString(id) {
+		mux.HandleFunc("GET /analytics.json", func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("Cache-Control", "no-store")
+			json.NewEncoder(w).Encode(id)
+		})
+	} else {
+		mux.HandleFunc("GET /analytics.json", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	}
 	mux.HandleFunc("POST /events/{source}/{event}", recordEvent)
 	mux.HandleFunc("GET /social/{name}", func(w http.ResponseWriter, r *http.Request) {
 		file := "social/" + r.PathValue("name")
@@ -75,7 +86,7 @@ func playground(cache string) http.Handler {
 			}
 			w.Header().Set("Content-Type", mime+"; charset=utf-8")
 			w.Header().Set("X-Content-Type-Options", "nosniff")
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; connect-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; frame-ancestors 'none'")
 			if _, err := io.WriteString(w, body); err != nil {
 				log.Print(err)
 			}

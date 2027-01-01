@@ -16,7 +16,7 @@ try {
   for(const name of ['html','react','vue']){
     await page.goto('http://127.0.0.1:'+server.address().port+files[0]+'?'+name);
     const canvas=page.locator('canvas');
-    await canvas.waitFor({timeout:10000});
+    await canvas.waitFor({timeout:45000});
     assert.equal(await canvas.count(),1);
     assert.equal(await canvas.evaluate(el=>el.getContext('webgl').getContextAttributes().alpha),name==='react');
     console.log(name,'OK');

@@ -1,8 +1,9 @@
+import {previewPage} from './preview-page.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
 try{
-  const page=await browser.newPage({reducedMotion:'reduce'});
+  const page=await previewPage(browser);
   await page.goto(process.env.URL||'http://127.0.0.1:18767/');
   await page.waitForSelector('[data-fps]');
   const summary=page.locator('#visuals summary');

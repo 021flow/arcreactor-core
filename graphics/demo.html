@@ -109,9 +109,30 @@ footer .legal a{text-decoration:underline}
 #scenes strong{color:#eef7ff;font:600 17px system-ui;margin-bottom:6px}
 #scenes span{color:var(--accent)}
 @media(max-width:620px){#scenes{grid-template-columns:1fr}#gallery .row{gap:4px}}
+
+#intro{width:min(1220px,92%);margin:0 auto 44px;padding:clamp(20px,4vw,54px);display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,34%);gap:6%;align-items:center;background:radial-gradient(ellipse at 80% 50%,#102e3f,transparent 65%),#0d151d;border:1px solid var(--border);border-radius:18px;scroll-margin-top:18px}
+#intro h2{font-size:clamp(28px,4vw,48px);line-height:1.16;letter-spacing:-.045em;margin:14px 0 20px;text-wrap:balance}
+#intro video{display:block;aspect-ratio:9/16;width:min(100%,36vh,335px);height:auto;border-radius:16px;box-shadow:0 12px 38px #0008;justify-self:center;background:#050b13;border:1px solid #254152}
+#languages{display:flex;gap:6px}
+#languages button{padding:7px 15px;font-size:14px}
+#chapters{display:grid;margin:20px 0 14px}
+#chapters button{display:flex;gap:18px;background:none;border:0;border-top:1px solid #263743;border-radius:0;text-align:left;padding:12px 0;font:15px/1.45 system-ui,sans-serif}
+#chapters button:last-child{border-bottom:1px solid #263743}
+#chapters time{font:13px/1.65 monospace;letter-spacing:1px;color:#8299ae}
+#chapters button[aria-current=true],#chapters button[aria-current=true] time,#chapters button:hover{color:#8ae4ff}
+#intro .download{font-size:13px}
+#introError{color:#ffba87}
+@media(max-width:950px){header{flex-wrap:wrap}}
+@media(max-width:650px){
+#intro{grid-template-columns:1fr;gap:18px;padding:18px}
+#intro video{width:min(100%,32vh,280px);grid-row:2}
+#intro h2{margin:9px 0 15px}
+#chapters{margin-top:0}
+.introText{display:contents}
+}
 </style></head>
 <body id="top">
-<header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a href="#gallery">Gallery</a><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
+<header><div class="brand"><span class="mark"></span>ARC REACTOR CORE</div><div class="row"><a id="introNav" href="#intro">▶ Watch 15s</a><a href="#gallery">Gallery</a><a href="#install">Install ↓</a><a download href="./v/1.0.0-rc.2/arc-reactor.js">Download JS ↓</a>
 <a class="github" id="github" href="https://github.com/021flow/arcreactor-core" target="_blank" rel="noopener noreferrer">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.5 7.2 1-5.2 5 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2-5.2-5 7.2-1Z"/></svg>
 GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidden>Private</span></a></div></header>
@@ -154,6 +175,24 @@ GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidd
 <a download href="./v/1.0.0-rc.2/arc-reactor.js">Download arc-reactor.js ↓</a>
 </section>
 </main>
+<section id="intro" aria-labelledby="introTitle">
+  <div class="introText">
+    <div>
+      <small id="introMeta">VIDEO · 15 SECONDS</small>
+      <h2 id="introTitle">See the reactor in motion</h2>
+      <div id="languages" role="group" aria-label="Video language">
+        <button lang="ko" data-lang="ko" aria-pressed="false">한국어</button>
+        <button lang="en" data-lang="en" aria-pressed="true">English</button>
+      </div>
+    </div>
+    <div>
+      <div id="chapters" role="group" aria-label="Chapters"></div>
+      <a class="download" id="downloadIntro" download href="./social/intro-en.mp4">Download video · MP4 ↓</a>
+      <p hidden role="status" id="introError"></p>
+    </div>
+  </div>
+  <video id="introVideo" controls playsinline preload="none" width="720" height="1280" aria-labelledby="introTitle"></video>
+</section>
 <section id="gallery" aria-labelledby="gallery-title">
 <div class="row"><small>LIVE EXAMPLES</small><a href="https://github.com/021flow/arcreactor-core/releases/tag/v1.0.0-rc.2">Release &amp; video ↗</a></div>
 <h2 id="gallery-title">Made with ARC REACTOR CORE</h2>
@@ -517,5 +556,81 @@ for(const btn of document.querySelectorAll('[data-example]'))btn.onclick=()=>{
   status.textContent='Example applied';
   countEvent('gallery');
 };
+</script>
+<script type="module">
+const intro=document.querySelector('#intro');
+const video=intro.querySelector('video');
+const choices=intro.querySelectorAll('[data-lang]');
+const chapters=intro.querySelector('#chapters');
+const error=intro.querySelector('#introError');
+const words={
+  ko:{
+    title:'15초로 보는 아크 리액터',meta:'소개 영상 · 무음',nav:'▶ 소개 영상',download:'영상 다운로드 · MP4 ↓',
+    language:'영상 언어',sections:'장면 선택',error:'재생할 수 없습니다. MP4 파일을 다운로드해 주세요.',
+    scenes:['회전과 조명 조절','디자인 바꾸기','빛과 전기 효과 조합하기','토큰 사용량 예시','브라우저에서 직접 해보세요']
+  },
+  en:{
+    title:'See the reactor in motion',meta:'VIDEO · 15 SECONDS · SILENT',nav:'▶ Watch 15s',download:'Download video · MP4 ↓',
+    language:'Video language',sections:'Chapters',error:'Playback unavailable. Download the MP4 to watch.',
+    scenes:['Rotate & relight','Change the design','Layer light effects','Sample token usage','Try it in your browser']
+  }
+};
+function highlight(){
+  const current=Math.min(4,Math.floor(video.currentTime/3));
+  Array.from(chapters.children).forEach((btn,i)=>btn.setAttribute('aria-current',String(i===current)));
+}
+function play(){
+  video.play().catch(err=>{if(err.name!=='AbortError' && err.name!=='NotAllowedError')error.hidden=false;});
+}
+function selectLanguage(lang){
+  if(video.lang===lang)return;
+  const t=words[lang];
+  const resume=!video.paused && !video.ended;
+  const position=video.ended?0:video.currentTime;
+  intro.lang=video.lang=lang;
+  error.hidden=true;
+  error.textContent=t.error;
+  const nav=document.querySelector('#introNav');
+  nav.lang=lang;
+  nav.textContent=t.nav;
+  intro.querySelector('#introTitle').textContent=t.title;
+  intro.querySelector('#introMeta').textContent=t.meta;
+  intro.querySelector('#languages').setAttribute('aria-label',t.language);
+  choices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)));
+  chapters.setAttribute('aria-label',t.sections);
+  chapters.replaceChildren(...t.scenes.map((name,i)=>{
+    const btn=document.createElement('button');
+    const time=document.createElement('time');
+    time.dateTime='PT'+i*3+'S';
+    time.textContent='0:'+String(i*3).padStart(2,'0');
+    btn.append(time,name);
+    btn.onclick=()=>{video.currentTime=i*3;play();};
+    return btn;
+  }));
+  const base='./social/intro-'+lang;
+  const download=intro.querySelector('#downloadIntro');
+  download.href=base+'.mp4';
+  download.textContent=t.download;
+  video.poster=base+'.jpg';
+  const type=video.canPlayType('video/mp4; codecs="avc1.64001f"')?'mp4':'webm';
+  video.src=base+'.'+type;
+  if(position>0){
+    video.preload='metadata';
+    video.currentTime=position;
+  }
+  highlight();
+  if(resume)play();
+}
+video.addEventListener('timeupdate',highlight);
+video.addEventListener('error',()=>{error.hidden=false;});
+for(const btn of choices)btn.onclick=()=>{
+  const lang=btn.dataset.lang;
+  selectLanguage(lang);
+  const url=new URL(location.href);
+  url.searchParams.set('lang',lang);
+  history.replaceState(null,'',url);
+};
+const lang=new URL(location.href).searchParams.get('lang');
+selectLanguage(['ko','en'].includes(lang)?lang:navigator.language.startsWith('ko')?'ko':'en');
 </script>
 </body></html>

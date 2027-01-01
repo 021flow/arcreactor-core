@@ -10,6 +10,8 @@
 [![Windows and macOS](https://img.shields.io/badge/preview-Windows_%2F_macOS-53657c)](desktop/README.md)
 [![Live demo](https://img.shields.io/badge/demo-live-32b898)](https://arcreactor-core.021flow.com/)
 
+Watch the 15-second tour in [English](https://arcreactor-core.021flow.com/?lang=en#intro) or [Korean](https://arcreactor-core.021flow.com/?lang=ko#intro).
+
 [Live playground](https://arcreactor-core.021flow.com/) · [Installation guide](https://arcreactor-core.021flow.com/#install) · [Download the ES module](https://arcreactor-core.021flow.com/v/1.0.0-rc.2/arc-reactor.js)
 
 Embed an animated, three-dimensional arc reactor in a web page. The renderer draws the metal housing, coils, reflections and luminous core with a WebGL shader. It has no runtime dependencies and falls back to a static SVG when WebGL is unavailable.

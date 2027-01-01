@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"io"
+	"io/fs"
 	"log"
 	"net/http"
 	"os"
@@ -37,7 +38,7 @@ func playground(cache string) http.Handler {
 	mux.HandleFunc("POST /events/{source}/{event}", recordEvent)
 	mux.HandleFunc("GET /social/{name}", func(w http.ResponseWriter, r *http.Request) {
 		file := "social/" + r.PathValue("name")
-		if _, err := graphics.Social.ReadFile(file); err != nil {
+		if _, err := fs.Stat(graphics.Social, file); err != nil {
 			http.NotFound(w, r)
 			return
 		}
@@ -74,7 +75,7 @@ func playground(cache string) http.Handler {
 			}
 			w.Header().Set("Content-Type", mime+"; charset=utf-8")
 			w.Header().Set("X-Content-Type-Options", "nosniff")
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; connect-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'")
 			if _, err := io.WriteString(w, body); err != nil {
 				log.Print(err)
 			}

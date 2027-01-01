@@ -24,6 +24,7 @@ jobs:
           node tests/examples.mjs
           node tests/keyboard.mjs
           node tests/sharing.mjs
+          node tests/intro.mjs
           node tests/file-watch.mjs
           node tests/lifecycle.mjs
           ENGINE=firefox npm run browser

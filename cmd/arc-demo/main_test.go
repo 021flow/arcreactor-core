@@ -106,3 +106,19 @@ func TestChunkedEvent(t *testing.T) {
 		}
 	}
 }
+
+func TestIntroRanges(t *testing.T) {
+	h := demo()
+	for _, lang := range []string{"ko", "en"} {
+		for _, ext := range []string{"mp4", "webm"} {
+			path := "/social/intro-" + lang + "." + ext
+			r := httptest.NewRequest("GET", path, nil)
+			r.Header.Set("Range", "bytes=0-31")
+			w := httptest.NewRecorder()
+			h.ServeHTTP(w, r)
+			if w.Code != 206 || w.Body.Len() != 32 || w.Header().Get("Content-Type") != "video/"+ext {
+				t.Errorf("%s: %d %v", path, w.Code, w.Header())
+			}
+		}
+	}
+}

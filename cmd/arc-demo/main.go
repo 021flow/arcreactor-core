@@ -103,6 +103,6 @@ func main() {
 	addr := flag.String("listen", "127.0.0.1:18761", "HTTP listen address")
 	cache := flag.String("github-cache", "", "optional path to filtered GitHub star metadata")
 	flag.Parse()
-	server := http.Server{Addr: *addr, Handler: playground(*cache), ReadHeaderTimeout: 5 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second}
+	server := http.Server{Addr: *addr, Handler: playground(*cache), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second}
 	log.Fatal(server.ListenAndServe())
 }

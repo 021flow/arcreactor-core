@@ -1,6 +1,7 @@
 package main
 
 import (
+	"io"
 	"log"
 	"net/http"
 	"strings"
@@ -14,7 +15,7 @@ func recordEvent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !member(source, "direct github instagram threads x facebook linkedin geeknews other") ||
-		!member(event, "view customize gallery share open-preset copy-code download github") || r.ContentLength != 0 {
+		!member(event, "view customize gallery share open-preset copy-code download github") || !emptyEvent(r) {
 		http.Error(w, "Invalid event", 400)
 		return
 	}
@@ -23,6 +24,17 @@ func recordEvent(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
+
+// The tunnel can forward an empty POST using chunked transfer encoding.
+func emptyEvent(r *http.Request) bool {
+	if r.ContentLength >= 0 {
+		return r.ContentLength == 0
+	}
+	var first [1]byte
+	_, err := io.ReadFull(r.Body, first[:])
+	return err == io.EOF
+}
+
 func member(value, options string) bool {
 	for _, word := range strings.Fields(options) {
 		if value == word {

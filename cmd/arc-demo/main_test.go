@@ -93,3 +93,16 @@ func TestShareAssetsAndStats(t *testing.T) {
 		}
 	}
 }
+
+func TestChunkedEvent(t *testing.T) {
+	for payload, want := range map[string]int{"": 204, "x": 400} {
+		r := httptest.NewRequest("POST", "/events/direct/view", strings.NewReader(payload))
+		r.ContentLength = -1
+		r.TransferEncoding = []string{"chunked"}
+		w := httptest.NewRecorder()
+		demo().ServeHTTP(w, r)
+		if w.Code != want {
+			t.Errorf("chunked %q: %d", payload, w.Code)
+		}
+	}
+}

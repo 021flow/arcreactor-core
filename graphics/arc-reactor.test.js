@@ -81,3 +81,12 @@ test('presets are visual only and validate before applying', () => {
   assert.equal(map.get('tokens'),'34');
   assert.equal(map.has('view'),false);
 });
+
+test('Claude Code usage counts the last complete revision per message, including cache',()=>{
+  const line=(id,n)=>JSON.stringify({type:'assistant',message:{id,usage:{
+    input_tokens:2,output_tokens:n,cache_creation_input_tokens:4,cache_read_input_tokens:5
+  }}});
+  assert.equal(readUsage(['{',line('a',1),line('a',3),line('b',2),'{"type":'].join('\n'),true),27);
+  assert.throws(()=>readUsage(line('a',-1),true));
+  assert.throws(()=>readUsage(line('a',Number.MAX_SAFE_INTEGER),true));
+});

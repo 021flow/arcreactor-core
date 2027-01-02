@@ -20,7 +20,7 @@ Star the repository to find the designs again. [Explore live examples](https://a
 
 Watch the 15-second tour in [English](https://arcreactor-core.021flow.com/?lang=en#intro) or [Korean](https://arcreactor-core.021flow.com/?lang=ko#intro).
 
-[Live playground](https://arcreactor-core.021flow.com/) · [Installation guide](https://arcreactor-core.021flow.com/#install) · [Download the ES module](https://arcreactor-core.021flow.com/v/1.0.0-rc.2/arc-reactor.js)
+[Live playground](https://arcreactor-core.021flow.com/) · [Installation guide](https://arcreactor-core.021flow.com/#install) · [Download the ES module](https://arcreactor-core.021flow.com/v/1.0.0-rc.3/arc-reactor.js)
 
 ![Classic copper coils and the Tribute glass case rendered by the library](https://raw.githubusercontent.com/021flow/arcreactor-core/main/docs/reactors.png)
 
@@ -36,7 +36,7 @@ The [Windows and macOS widget](desktop/README.md) supports pinning, dragging, si
 
 ```html
 <script type="module">
-  import { defineReactor } from 'https://arcreactor-core.021flow.com/v/1.0.0-rc.2/arc-reactor.js';
+  import { defineReactor } from 'https://arcreactor-core.021flow.com/v/1.0.0-rc.3/arc-reactor.js';
   defineReactor();
 </script>
 
@@ -77,7 +77,9 @@ function onResponse(response) {
 
 For an already cumulative report, call `core.setUsage(report, budget)` directly. The helper accepts a count, a usage object, or an object containing `usage`. It prefers `total_tokens`, otherwise sums `input_tokens` and `output_tokens` or `prompt_tokens` and `completion_tokens`. Cached and reasoning subtotals are never added separately. The arc stops at 100% while the count can exceed the budget. Call `core.setUsage(null)` to hide it. The budget is your own reference value, independent of billing or subscription limits.
 
-In the playground, **Open usage file** reads a local JSON response or Codex session JSONL snapshot. **Follow local file** in supported browsers checks the selected file every three seconds. For Codex, select a session under `~/.codex/sessions/`. The viewer reads the latest `token_count` event with `info.total_token_usage` in the final 4 MiB. File data stays in the browser. Copied HTML includes the current counts only when an overlay is enabled. It does not include a live connection. Moving the sample slider stops following.
+For Claude Code, select a session JSONL file under `~/.claude/projects/`. The viewer totals the latest complete usage per assistant message ID in the final 4 MiB, including input, output, cache writes and cache reads. On large files this rolling count can decrease. It is not a billing estimate.
+
+In the playground, **Open usage file** reads a local JSON response or a Claude Code or Codex session JSONL snapshot. **Follow local file** in supported browsers checks the selected file every three seconds. Enable **Codex last turn only** to read `info.last_token_usage` instead of cumulative totals. For Codex, select a session under `~/.codex/sessions/`. The viewer reads the latest `token_count` event with `info.total_token_usage` in the final 4 MiB. File data stays in the browser. Copied HTML includes the current counts only when an overlay is enabled. It does not include a live connection. Moving the sample slider stops following.
 
 ## Choose a design
 
@@ -147,6 +149,12 @@ Drag the preview in the playground or desktop app to aim the reactor. Open **Vie
 
 ## Use the JavaScript API
 
+Install the release candidate directly from GitHub.
+
+```sh
+npm install https://github.com/021flow/arcreactor-core/releases/download/v1.0.0-rc.3/021flow-arcreactor-core-1.0.0-rc.3.tgz
+```
+
 From your app, install a local checkout with `npm install /path/to/arcreactor-core`. The package includes TypeScript declarations. You can also import the same functions from the standalone module.
 
 ```js
@@ -185,7 +193,7 @@ For custom placement, pass a `layout(width, height)` callback returning `{ x, y,
 [![GitHub stars](https://img.shields.io/github/stars/021flow/arcreactor-core?style=flat)](https://github.com/021flow/arcreactor-core/stargazers)
 [![MIT License](https://img.shields.io/badge/license-MIT-32b898)](LICENSE)
 [![100% AI-Coded](https://img.shields.io/badge/100%25-AI--CODED-39bcd9)](#credits-and-license)
-![Version](https://img.shields.io/badge/version-1.0.0--rc.2-608ae0)
+![Version](https://img.shields.io/badge/version-1.0.0--rc.3-608ae0)
 [![Verify](https://github.com/021flow/arcreactor-core/actions/workflows/verify.yml/badge.svg)](https://github.com/021flow/arcreactor-core/actions/workflows/verify.yml)
 ![Zero runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-32b898)
 ![WebGL / SVG](https://img.shields.io/badge/WebGL-SVG-53657c)
@@ -219,7 +227,7 @@ Use a fixed version URL for production integrations. The version directory is im
 For a local installation, run `npm pack` in the checkout. Install the archive from your application.
 
 ```sh
-npm install /path/to/021flow-arcreactor-core-1.0.0-rc.2.tgz
+npm install /path/to/021flow-arcreactor-core-1.0.0-rc.3.tgz
 ```
 
 Run `npm ci && npm run examples` and then `python3 -m http.server 8080 --bind 127.0.0.1` from the checkout. Open [the local examples](http://127.0.0.1:8080/examples/browser/) to switch between plain HTML, React and Vue. The React example uses a transparent rectangular host. For server rendering, import the module anywhere and call DOM APIs after mounting.
@@ -238,7 +246,7 @@ Preset version 1 replaces visual attributes after validation. It excludes file h
 - Set `quality` to `auto` (default), `low` or `high`. Set `fps` to 15, 30 or 60 (default). These are ceilings. The renderer can lower resolution under sustained load. Use `setPerformance('low', 30)` on a renderer instance.
 - Use `transparent` on the element or `transparent: true` on creation for a transparent WebGL background. Toggling the attribute recreates the graphics context.
 - The element defaults to classic, default state, normal effect and no stand. An invalid visual attribute resets to its default. An invalid count or budget clears the meter. Listen for `reactor-error` on the element. Its detail names the field or reports `usage`. Correct the attributes to recover. Invalid values passed to JavaScript methods throw synchronously.
-- `readUsage(text, true)` selects the latest complete cumulative JSONL snapshot. Omit the second argument for a single JSON response. The readers reject JSON larger than 4 MiB and scan only the tail of JSONL. Live reads retry after three seconds. Disconnecting clears the value.
+- `readUsage(text, true)` reads the latest complete Codex snapshot or totals unique Claude Code messages. Omit the second argument for a single JSON response. The readers reject JSON larger than 4 MiB and scan only the tail of JSONL. Live reads retry after three seconds. Disconnecting clears the value.
 - `setHiddenParts(parts)` replaces the list of hidden parts. Use `[]` to show them again. Destruction is idempotent. Discard the handle after destroying it. Only one custom element implementation can be registered per document.
 - Offscreen, hidden and paused renderers suspend animation. Reduced motion and static mode render still frames. SVG fallback provides a simplified still image without 3D controls. Supply a meaningful accessible name or hide decorative hosts from assistive technology.
 

@@ -739,17 +739,31 @@ export function tokenUsage(value, limit) {
   return { used, limit, ratio: Math.min(1, used / limit) };
 }
 
-// JSONL entries are cumulative snapshots, never deltas.
-export function readUsage(text, jsonl = false) {
+// Codex snapshots are cumulative. Claude Code streams multiple revisions per message.
+export function readUsage(text, jsonl = false, lastTurn = false) {
   if (!jsonl) return tokenUsage(JSON.parse(text), 1).used;
+  const seen = new Set();
+  let total = 0;
   for (const line of text.split('\n').reverse()) {
-    if (!line.includes('token_count')) continue;
-    let payload;
-    try { payload = JSON.parse(line)?.payload; } catch { continue; }
-    const snapshot = payload?.info?.total_token_usage;
-    if (payload?.type === 'token_count' && snapshot != null)
+    if (!line.includes('token_count') && !line.includes('usage')) continue;
+    let row;
+    try { row = JSON.parse(line); } catch { continue; }
+    const payload = row?.payload;
+    const snapshot = payload?.info?.[lastTurn ? "last_token_usage" : "total_token_usage"];
+    if (payload?.type === 'token_count' && snapshot != null && !seen.size)
       return tokenUsage(snapshot, 1).used;
+    const msg = row?.message;
+    if (row?.type !== 'assistant' || !msg?.usage || typeof msg.id !== 'string' ||
+        !msg.id || seen.has(msg.id)) continue;
+    const {input_tokens, output_tokens, cache_creation_input_tokens = 0,
+      cache_read_input_tokens = 0} = msg.usage;
+    if (input_tokens == null || output_tokens == null) continue;
+    for (const n of [input_tokens, output_tokens, cache_creation_input_tokens, cache_read_input_tokens])
+      if (Number.isSafeInteger(n) && n >= 0) total += n;
+      else throw new RangeError('Invalid Claude token count');
+    seen.add(msg.id);
   }
+  if (seen.size) return tokenUsage(total, 1).used;
   throw new RangeError('No complete usage snapshot');
 }
 

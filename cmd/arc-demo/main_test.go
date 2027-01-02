@@ -25,7 +25,7 @@ func TestDemo(t *testing.T) {
 			t.Fatal("missing renderer")
 		}
 		if w.Code == 200 && tc.path == "/" {
-			for _, s := range []string{"<arc-reactor", "./v/1.0.0-rc.2/arc-reactor.js", "ARC REACTOR CORE", "npm install /path/to/arcreactor-core", "go run ./cmd/arc-demo", "aria-pressed=\"true\""} {
+			for _, s := range []string{"<arc-reactor", "./v/1.0.0-rc.3/arc-reactor.js", "ARC REACTOR CORE", "npm install /path/to/arcreactor-core", "go run ./cmd/arc-demo", "aria-pressed=\"true\""} {
 				if !strings.Contains(w.Body.String(), s) {
 					t.Errorf("missing %s", s)
 				}

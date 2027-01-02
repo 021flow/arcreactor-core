@@ -19,8 +19,15 @@ try {
   await page.waitForFunction(()=>document.querySelector('arc-reactor').getAttribute('tokens')==='42');
   await page.setInputFiles('#file',{name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{')});
   await page.waitForFunction(()=>!document.querySelector('arc-reactor').hasAttribute('tokens'));
-  const snapshot=JSON.stringify({payload:{type:'token_count',info:{total_token_usage:{total_tokens:54}}}});
+  const claude=JSON.stringify({type:'assistant',message:{id:'SENSITIVE_FIXTURE',usage:{input_tokens:5,output_tokens:4}}});
+  await page.setInputFiles('#file',{name:'claude.jsonl',mimeType:'text/plain',buffer:Buffer.from(claude+'\n'+claude)});
+  await page.waitForFunction(()=>document.querySelector('arc-reactor').getAttribute('tokens')==='9');
+  const snapshot=JSON.stringify({payload:{type:'token_count',info:{last_token_usage:{total_tokens:17},total_token_usage:{total_tokens:54}}}});
   await page.setInputFiles('#file',{name:'usage.jsonl',mimeType:'text/plain',buffer:Buffer.from(' '.repeat(4194305)+'\n'+snapshot+'\n{')});
+  await page.waitForFunction(()=>document.querySelector('arc-reactor').getAttribute('tokens')==='54');
+  await page.check('#turn');
+  await page.waitForFunction(()=>document.querySelector('arc-reactor').getAttribute('tokens')==='17');
+  await page.uncheck('#turn');
   await page.waitForFunction(()=>document.querySelector('arc-reactor').getAttribute('tokens')==='54');
   assert(!await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage,document.body.innerText]).includes('SENSITIVE_FIXTURE')));
   await page.setInputFiles('#presetFile',{name:'x.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:1,attributes:{variant:'nova',fps:'30',state:'success',view:'3 4'}}))});

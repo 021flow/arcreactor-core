@@ -1,6 +1,6 @@
 {
   "name": "@021flow/arcreactor-core",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "description": "Embeddable WebGL arc reactor with an SVG fallback and optional custom element",
   "type": "module",
   "license": "MIT",

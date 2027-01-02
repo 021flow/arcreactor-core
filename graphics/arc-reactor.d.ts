@@ -24,7 +24,7 @@ export type FPS = 15 | 30 | 60;
 export interface Preset { version: 1; attributes: Record<string,string> }
 export function exportPreset(element: HTMLElement): Preset;
 export function applyPreset(element: HTMLElement, preset: Preset): void;
-export function readUsage(text: string, jsonl?: boolean): number;
+export function readUsage(text: string, jsonl?: boolean, lastTurn?: boolean): number;
 export interface ReactorOptions {
   transparent?: boolean;
   quality?: Quality;

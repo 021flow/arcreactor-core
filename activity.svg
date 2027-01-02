@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="210" viewBox="0 0 500 210" role="img" aria-labelledby="title">
-<title id="title">@WayneRyu021 · 9 contributions · 7 days · 3 day streak · 0 merged PRs · 7 days</title>
+<title id="title">@WayneRyu021 · 15 contributions · 7 days · 3 day streak · 0 merged PRs · 7 days</title>
 <defs>
 <linearGradient id="copper"><stop stop-color="#76412b"/><stop offset=".5" stop-color="#ffca90"/><stop offset="1" stop-color="#8b4932"/></linearGradient>
 <radialGradient id="light"><stop stop-color="white"/><stop offset=".35" stop-color="#a7ffff"/><stop offset=".7" stop-color="#19ceff" stop-opacity=".56"/><stop offset="1" stop-color="#19ceff" stop-opacity="0"/></radialGradient>
@@ -8,15 +8,15 @@
 <rect width="500" height="210" rx="16" fill="#08131e"/>
 <g transform="translate(103 105)">
 <circle r="80" stroke="#546c80" stroke-width="6" fill="#101f31"/>
-<circle r="61" fill="none" stroke="#5cdfff" stroke-width="14" opacity="0.38"/>
+<circle r="61" fill="none" stroke="#5cdfff" stroke-width="14" opacity="0.5"/>
 <g transform="rotate(0)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(30)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(60)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(90)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(120)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(150)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(180)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(210)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(240)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(270)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(300)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g><g transform="rotate(330)"><rect x="-8" y="-75" width="16" height="26" rx="3" fill="url(#copper)"/><path d="M-8 -70h16m-16 5h16m-16 5h16m-16 5h16" stroke="#492718"/></g>
-<circle r="70" fill="url(#light)" opacity="0.55"/>
+<circle r="70" fill="url(#light)" opacity="0.6833333333333333"/>
 <circle r="27" fill="none" stroke="#c9faff" stroke-width="3"/>
 <path transform="rotate(0)" d="M0 -24l6 -8 -8 1 5 -17" stroke="#fff" stroke-width="2" fill="none"/><path transform="rotate(137.5)" d="M0 -24l6 -8 -8 1 5 -17" stroke="#fff" stroke-width="2" fill="none"/><path transform="rotate(275)" d="M0 -24l6 -8 -8 1 5 -17" stroke="#fff" stroke-width="2" fill="none"/>
 
 </g>
 <g font-family="monospace" fill="#e8f5ff">
 <text x="211" y="36" font-size="13" fill="#73edff" >@WayneRyu021</text>
-<text x="211" y="75" font-size="20">9<tspan x="282" fill="#abc7dc" font-size="14">contributions · 7 days</tspan></text><text x="211" y="111" font-size="20">3<tspan x="282" fill="#abc7dc" font-size="14">day streak</tspan></text><text x="211" y="147" font-size="20">0<tspan x="282" fill="#abc7dc" font-size="14">merged PRs · 7 days</tspan></text>
+<text x="211" y="75" font-size="20">15<tspan x="282" fill="#abc7dc" font-size="14">contributions · 7 days</tspan></text><text x="211" y="111" font-size="20">3<tspan x="282" fill="#abc7dc" font-size="14">day streak</tspan></text><text x="211" y="147" font-size="20">0<tspan x="282" fill="#abc7dc" font-size="14">merged PRs · 7 days</tspan></text>
 <text x="211" y="184" font-size="12" fill="#73edff">ARC REACTOR CORE · 2027-01-02</text>
 </g></svg>

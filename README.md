@@ -6,6 +6,8 @@ Turn AI activity, token usage or build status into a glowing **WebGL reactor**. 
 
 **[Try the playground](https://arcreactor-core.021flow.com/?utm_source=github) · [Copy a GitHub profile GIF](https://arcreactor-core.021flow.com/?utm_source=github#profiles) · [Paste into HTML](#paste-into-html)**
 
+**Want a live activity meter?** [Generate a daily reactor from your GitHub contributions, streak and merged PRs](docs/activity.md).
+
 ## Add a reactor to your GitHub profile
 
 Paste this into your profile README. Replace `classic.gif` with `hex.gif` or `delta.gif` for the other designs. These are pre-rendered loops. Use the web component for live data.

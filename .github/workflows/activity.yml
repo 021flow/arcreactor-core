@@ -1,0 +1,29 @@
+name: Activity reactor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '18 2 * * *'
+permissions:
+  contents: write
+concurrency: activity-reactor
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Refresh SVG on a separate branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ vars.REACTOR_LOGIN || (github.repository_owner == '021flow' && 'WayneRyu021') || github.repository_owner }}
+        run: |
+          node scripts/activity.mjs "$LOGIN"
+          api="repos/$GITHUB_REPOSITORY"
+          gh api "$api/git/ref/heads/reactor-card" >/dev/null 2>&1 ||
+            gh api -X POST "$api/git/refs" -f ref=refs/heads/reactor-card -f sha="$GITHUB_SHA"
+          file="$api/contents/activity.svg"
+          args=()
+          if sha=$(gh api "$file?ref=reactor-card" --jq .sha 2>/dev/null); then args=(-f "sha=$sha"); fi
+          gh api -X PUT "$file" -f branch=reactor-card -f message="Refresh activity card" \
+            -f content="$(base64 -w0 activity.svg)" "${args[@]}" --silent

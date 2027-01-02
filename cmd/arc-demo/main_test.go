@@ -84,7 +84,7 @@ func TestShareAssetsAndStats(t *testing.T) {
 		want         int
 	}{
 		{"GET", "/social/preview.png", 200}, {"GET", "/social/classic.jpg", 200}, {"GET", "/social/no.jpg", 404},
-		{"POST", "/events/threads/gallery", 204}, {"POST", "/events/unknown/view", 400}, {"POST", "/events/github/token", 400},
+		{"POST", "/events/reddit/npm-copy", 204}, {"POST", "/events/threads/gallery", 204}, {"POST", "/events/unknown/view", 400}, {"POST", "/events/github/token", 400},
 	} {
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, httptest.NewRequest(tc.method, tc.path, nil))

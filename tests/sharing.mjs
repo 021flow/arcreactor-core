@@ -11,6 +11,12 @@ try {
    Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>{window.saved=s}}});
    window.open=u=>window.lastURL=u;
  });
+ await page.goto(url,{referer:'https://www.reddit.com/r/SideProject/'});
+ const copied=page.waitForRequest(req=>req.url().endsWith('/reddit/npm-copy'));
+ await page.click('#copyNpm');
+ await page.waitForFunction(()=>window.saved==='npm install @021flow/arcreactor-core');
+ await copied;
+ assert(events.some(e=>e.endsWith('/reddit/npm-copy')));
  await page.goto(url+'?utm_source=threads');
  await page.setViewportSize({width:375,height:850});
  await page.waitForSelector('[data-fps]');

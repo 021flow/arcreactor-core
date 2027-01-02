@@ -6,6 +6,14 @@ Turn AI activity, token usage or build status into a glowing **WebGL reactor**. 
 
 **[Try the playground](https://arcreactor-core.021flow.com/?utm_source=github) · [Copy a GitHub profile GIF](https://arcreactor-core.021flow.com/?utm_source=github#profiles) · [Paste into HTML](#paste-into-html)**
 
+## Install from npm
+
+```sh
+npm install @021flow/arcreactor-core
+```
+
+The [npm package](https://www.npmjs.com/package/@021flow/arcreactor-core) includes TypeScript declarations. The current release is a **1.0 release candidate**. [See the JavaScript API](#use-the-javascript-api).
+
 **Want a live activity meter?** [Generate a daily reactor from your GitHub contributions, streak and merged PRs](docs/activity.md).
 
 ## Add a reactor to your GitHub profile

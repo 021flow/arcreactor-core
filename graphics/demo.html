@@ -223,6 +223,13 @@ GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidd
 <section id="install" aria-labelledby="install-title">
   <div class="row"><small>GET STARTED</small><a href="#top">Back to preview ↑</a></div>
   <h2 id="install-title">Installation</h2>
+  <article>
+    <h3><a href="https://www.npmjs.com/package/@021flow/arcreactor-core">npm · 1.0 release candidate ↗</a></h3>
+    <pre><code id="npmCommand">npm install @021flow/arcreactor-core</code></pre>
+    <p>TypeScript declarations are included. Register the element once in your app, then add &lt;arc-reactor&gt;&lt;/arc-reactor&gt; to your HTML.</p>
+    <pre><code>import { defineReactor } from '@021flow/arcreactor-core';
+defineReactor();</code></pre>
+  </article>
   <p>Use the hosted module for a quick start, keep a local copy for offline use, or run the floating desktop widget.</p>
   <article>
     <h3>Hosted HTML</h3>
@@ -244,7 +251,7 @@ GitHub Star <span id="stars" aria-live="polite">–</span><span id="access" hidd
 &lt;arc-reactor variant="classic" stand&gt;&lt;/arc-reactor&gt;</code></pre>
   </article>
   <article>
-    <h3>npm &amp; TypeScript</h3>
+    <h3>GitHub release and local npm installation</h3>
     <p>Install the release candidate directly from GitHub.</p>
     <pre><code>npm install https://github.com/021flow/arcreactor-core/releases/download/v1.0.0-rc.3/021flow-arcreactor-core-1.0.0-rc.3.tgz</code></pre>
     <p>Run this from your app and replace the path with your local checkout. The package includes TypeScript declarations.</p>
@@ -483,6 +490,7 @@ function copyButton(button, block) {
     try {
       await navigator.clipboard.writeText(block.textContent);
       button.textContent = 'Copied';
+      if(block.id==='npmCommand')countEvent('npm-copy');
     } catch {
       window.getSelection().selectAllChildren(block);
       button.textContent = 'Selected';
@@ -493,6 +501,7 @@ function copyButton(button, block) {
 copyButton(copy, code);
 for (const block of document.querySelectorAll('#install pre code')) {
   const button = document.createElement('button');
+  if(block.id==='npmCommand')button.id='copyNpm';
   button.textContent = 'Copy';
   button.setAttribute('aria-label', 'Copy ' + block.closest('article').querySelector('h3').textContent + ' example');
   block.before(button);
@@ -525,11 +534,14 @@ function displayPreset(data) {
     refreshPanel();
 }
 
-const allowedSources=['github','instagram','threads','x','linkedin','facebook','geeknews'];
+const domains={github:'github.com',instagram:'instagram.com',threads:'threads.com',x:'x.com',
+  linkedin:'linkedin.com',facebook:'facebook.com',geeknews:'news.hada.io',reddit:'reddit.com',
+  hn:'news.ycombinator.com',npm:'npmjs.com'};
+const allowedSources=Object.keys(domains);
 const utm=new URL(location.href).searchParams.get('utm_source');
 const ref=document.referrer ? new URL(document.referrer).hostname : '';
 const sourceName=allowedSources.includes(utm) ? utm :
-  allowedSources.find(site=>ref===site+'.com'||ref.endsWith('.'+site+'.com')) || (ref?'other':'direct');
+  allowedSources.find(site=>ref===domains[site]||ref.endsWith('.'+domains[site])) || (ref?'other':'direct');
 let track=()=>{};
 async function setupAnalytics(){
   if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||!location.protocol.startsWith('http'))return;

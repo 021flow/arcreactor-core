@@ -1,10 +1,10 @@
+import {previewPage} from "./preview-page.mjs";
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']});
 try {
-  const page = await browser.newPage({locale:'ko-KR', viewport:{width:375,height:800}, reducedMotion:'reduce'});
-  page.setDefaultTimeout(15000);
+  const page = await previewPage(browser,{locale:'ko-KR', viewport:{width:375,height:800}, reducedMotion:'reduce'});
   const url = process.env.URL || 'http://127.0.0.1:18767/';
   await page.goto(url+'#intro');
   const video = page.locator('#introVideo');

@@ -1,10 +1,10 @@
+import {previewPage} from "./preview-page.mjs";
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
 try {
-  const page=await browser.newPage({reducedMotion:'reduce'});
-  page.setDefaultTimeout(10000);
+  const page=await previewPage(browser);
   let tags=0;
   await page.route('**/analytics.json',route=>route.fulfill({json:'G-1234567890'}));
   await page.route('https://www.googletagmanager.com/**',route=>{
